@@ -170,6 +170,37 @@
                     "frametime_over_cutoff_max_ms": 250.0
                 }
             }
+        },
+        {
+            "@timestamp": "2026-04-11T12:15:03.000Z",
+            "data_stream": {
+                "type": "metrics",
+                "dataset": "rigsignal.frame",
+                "namespace": "default"
+            },
+            "host": {
+                "name": "gaming-pc"
+            },
+            "rigsignal": {
+                "session": {
+                    "id": "synthetic-partial-frame"
+                },
+                "game": {
+                    "name": "Example"
+                },
+                "fps": {
+                    "current": 60,
+                    "avg_1s": 60.0,
+                    "low_1pct": 60,
+                    "low_01pct": 60,
+                    "frametime_ms": 16.67,
+                    "frametime_variance": 0.0,
+                    "frametime_sample_count": 4,
+                    "frametime_cutoff_ms": 200.0,
+                    "frametime_over_cutoff_count": 0,
+                    "stutter_detected": false
+                }
+            }
         }
     ]
 }
