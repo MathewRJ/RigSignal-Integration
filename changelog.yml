@@ -8,7 +8,7 @@
         and maximum in the session summary. Compare stutter trends separately
         across collector versions.
       type: breaking-change
-      link: https://github.com/MathewRJ/RigSignal-Integration/issues/5
+      link: https://github.com/MathewRJ/RigSignal-Integration/pull/4
 - version: "0.5.1"
   changes:
     - description: >
