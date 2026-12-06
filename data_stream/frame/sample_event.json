@@ -25,14 +25,18 @@
       "launcher": "Steam"
     },
     "fps": {
-      "current": 87,
-      "avg_1s": 85.4,
-      "low_1pct": 62,
-      "low_01pct": 48,
-      "frametime_ms": 11.7,
-      "frametime_variance": 2.1,
+      "current": 60,
+      "avg_1s": 46.0,
+      "low_1pct": 4,
+      "low_01pct": 4,
+      "frametime_ms": 16.67,
+      "frametime_variance": 0.0,
+      "frametime_sample_count": 4,
+      "frametime_cutoff_ms": 200.0,
+      "frametime_over_cutoff_count": 1,
+      "frametime_over_cutoff_max_ms": 250.0,
       "present_mode": "mailbox",
-      "stutter_count": 0,
+      "stutter_count": 1,
       "stutter_detected": false
     },
     "performance": {

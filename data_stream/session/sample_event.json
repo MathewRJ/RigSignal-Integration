@@ -1,5 +1,5 @@
 {
-  "@timestamp": "2026-04-04T20:00:00.000Z",
+  "@timestamp": "2026-04-04T20:15:00.000Z",
   "data_stream": {
     "type": "metrics",
     "dataset": "rigsignal.session",
@@ -124,7 +124,11 @@
       "confidence": "high"
     },
     "summary": {
-      "ended": false
+      "ended": true,
+      "duration_s": 900,
+      "stutter_count": 1,
+      "frametime_over_cutoff_count": 1,
+      "frametime_over_cutoff_max_ms": 250.0
     }
   }
 }

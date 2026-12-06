@@ -72,6 +72,57 @@
                     "version": "2024.12"
                 }
             }
+        },
+        {
+            "@timestamp": "2026-04-11T12:15:00.000Z",
+            "data_stream": {
+                "type": "metrics",
+                "dataset": "rigsignal.session",
+                "namespace": "default"
+            },
+            "host": {
+                "name": "gaming-pc"
+            },
+            "rigsignal": {
+                "session": {
+                    "id": "mangohud-example-0"
+                },
+                "game": {
+                    "name": "Example"
+                },
+                "summary": {
+                    "ended": true,
+                    "duration_s": 900,
+                    "stutter_count": 1,
+                    "frametime_over_cutoff_count": 1,
+                    "frametime_over_cutoff_max_ms": 250.0
+                }
+            }
+        },
+        {
+            "@timestamp": "2026-04-11T12:15:01.000Z",
+            "data_stream": {
+                "type": "metrics",
+                "dataset": "rigsignal.session",
+                "namespace": "default"
+            },
+            "host": {
+                "name": "gaming-pc"
+            },
+            "rigsignal": {
+                "session": {
+                    "id": "mangohud-example-1"
+                },
+                "game": {
+                    "name": "Example"
+                },
+                "summary": {
+                    "ended": true,
+                    "duration_s": 900,
+                    "stutter_count": 0,
+                    "frametime_over_cutoff_count": 0
+                }
+            }
         }
     ]
 }

@@ -74,6 +74,24 @@
           metric_type: gauge
           unit: ms
           description: "Average frame time in milliseconds over the collection interval"
+        - name: frametime_sample_count
+          type: long
+          metric_type: gauge
+          description: "Eligible MangoHud timings parsed in the interval, including samples above the cutoff. Requires finite FPS >= 1 and a finite positive frametime. A log switch or 10 seconds without growth can finalize a parseable unterminated tail. Absent without eligible samples."
+        - name: frametime_cutoff_ms
+          type: double
+          metric_type: gauge
+          unit: ms
+          description: "Upper bound included in MangoHud frametime aggregates (200.0 ms). Reported only for intervals with eligible samples."
+        - name: frametime_over_cutoff_count
+          type: long
+          metric_type: gauge
+          description: "Eligible MangoHud samples strictly above frametime_cutoff_ms in the interval. Zero when timings were observed and none exceeded the cutoff."
+        - name: frametime_over_cutoff_max_ms
+          type: double
+          metric_type: gauge
+          unit: ms
+          description: "Largest eligible MangoHud frametime strictly above the cutoff in the interval. Absent when none exceeded it."
         - name: frametime_variance
           type: float
           metric_type: gauge
@@ -85,7 +103,7 @@
         - name: stutter_count
           type: integer
           metric_type: gauge
-          description: "Number of stutter events (frame time spikes) detected in this collection interval"
+          description: "Stutters detected during the interval. MangoHud counts each eligible sample once whose frametime strictly exceeds twice the mean of all eligible frametimes in the interval, including samples above the cutoff."
         - name: stutter_detected
           type: boolean
           description: "True when frametime_variance exceeds 8ms threshold (derived by ingest pipeline)"
