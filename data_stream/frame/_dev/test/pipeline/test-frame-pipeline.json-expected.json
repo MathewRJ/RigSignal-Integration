@@ -74,6 +74,102 @@
             "host": {
                 "name": "gaming-pc"
             }
+        },
+        {
+            "@timestamp": "2026-04-11T12:15:00.000Z",
+            "data_stream": {
+                "type": "metrics",
+                "dataset": "rigsignal.frame",
+                "namespace": "default"
+            },
+            "host": {
+                "name": "gaming-pc"
+            },
+            "rigsignal": {
+                "session": {
+                    "id": "mangohud-example-0"
+                },
+                "game": {
+                    "name": "Example"
+                },
+                "fps": {
+                    "current": 60,
+                    "avg_1s": 46.0,
+                    "low_1pct": 4,
+                    "low_01pct": 4,
+                    "frametime_ms": 16.67,
+                    "frametime_variance": 0.0,
+                    "frametime_sample_count": 4,
+                    "frametime_cutoff_ms": 200.0,
+                    "frametime_over_cutoff_count": 1,
+                    "frametime_over_cutoff_max_ms": 250.0,
+                    "stutter_count": 1,
+                    "stutter_detected": false
+                }
+            }
+        },
+        {
+            "@timestamp": "2026-04-11T12:15:01.000Z",
+            "data_stream": {
+                "type": "metrics",
+                "dataset": "rigsignal.frame",
+                "namespace": "default"
+            },
+            "host": {
+                "name": "gaming-pc"
+            },
+            "rigsignal": {
+                "session": {
+                    "id": "mangohud-example-1"
+                },
+                "game": {
+                    "name": "Example"
+                },
+                "fps": {
+                    "current": 60,
+                    "avg_1s": 60.0,
+                    "low_1pct": 60,
+                    "low_01pct": 60,
+                    "frametime_ms": 16.67,
+                    "frametime_variance": 0.0,
+                    "frametime_sample_count": 4,
+                    "frametime_cutoff_ms": 200.0,
+                    "frametime_over_cutoff_count": 0,
+                    "stutter_count": 0,
+                    "stutter_detected": false
+                }
+            }
+        },
+        {
+            "@timestamp": "2026-04-11T12:15:02.000Z",
+            "data_stream": {
+                "type": "metrics",
+                "dataset": "rigsignal.frame",
+                "namespace": "default"
+            },
+            "host": {
+                "name": "gaming-pc"
+            },
+            "rigsignal": {
+                "session": {
+                    "id": "mangohud-example-2"
+                },
+                "game": {
+                    "name": "Example"
+                },
+                "fps": {
+                    "current": 4,
+                    "avg_1s": 4.0,
+                    "low_1pct": 4,
+                    "low_01pct": 4,
+                    "frametime_sample_count": 4,
+                    "frametime_cutoff_ms": 200.0,
+                    "frametime_over_cutoff_count": 4,
+                    "stutter_count": 0,
+                    "stutter_detected": false,
+                    "frametime_over_cutoff_max_ms": 250.0
+                }
+            }
         }
     ]
 }

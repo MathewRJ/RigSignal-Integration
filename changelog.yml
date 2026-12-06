@@ -1,3 +1,14 @@
+- version: "0.6.0"
+  changes:
+    - description: >
+        Change MangoHud stutter counts to include eligible samples above
+        twice the unfiltered interval mean, including long samples in both the
+        mean and the comparison. Map
+        interval sample counts, cutoff and long frametimes, and their count
+        and maximum in the session summary. Compare stutter trends separately
+        across collector versions.
+      type: breaking-change
+      link: https://github.com/MathewRJ/RigSignal-Integration/issues/5
 - version: "0.5.1"
   changes:
     - description: >

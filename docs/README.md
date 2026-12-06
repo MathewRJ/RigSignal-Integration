@@ -35,6 +35,14 @@ Real-time gaming telemetry for Elasticsearch. Captures FPS, frame timing percent
 
 `metrics-rigsignal.stream_client` emits one TSDS metric document per eligible tick.
 
+## MangoHud frame pacing
+
+For each interval with complete MangoHud log rows reporting finite FPS of at least 1 and a finite positive frametime, `rigsignal.fps.frametime_sample_count` includes all eligible samples. Periodic logging can miss frames. `frametime_cutoff_ms` is 200.0. `frametime_over_cutoff_count` counts eligible samples strictly above it, and `frametime_over_cutoff_max_ms` gives the longest such sample. Exactly 200 ms is inside the cutoff. The maximum is absent when the count is zero. When there are no eligible timings, or the collector is Gamescope or PresentMon, all four fields are absent.
+
+On agents implementing this contract, MangoHud's `rigsignal.fps.stutter_count` counts each eligible sample once if it exceeds twice the mean of **all** eligible frametimes in the interval, including samples above the cutoff. Steady 250 ms samples exceed the cutoff but have no relative stutters. A spike can raise the stutter count while `frametime_ms` and `frametime_variance` still use only frametimes at or below 200 ms. The pipeline continues to derive `stutter_detected` from variance. Separate older and newer agent measurements when comparing stutter counts.
+
+When a session ends, `rigsignal.summary.frametime_over_cutoff_count` sums observed interval counts, including observed zeroes. `rigsignal.summary.frametime_over_cutoff_max_ms` is the maximum of the reported interval maxima. Sessions without eligible samples omit both fields.
+
 ## Dashboards
 
 - **Player Overview** — session history and top games

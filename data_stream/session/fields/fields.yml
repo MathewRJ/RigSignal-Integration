@@ -302,6 +302,15 @@
           type: integer
           metric_type: gauge
           description: "Total stutter events during the session"
+        - name: frametime_over_cutoff_count
+          type: long
+          metric_type: gauge
+          description: "Sum of per-interval MangoHud over-cutoff sample counts. Zero when eligible timings were observed and none exceeded the cutoff. Absent without eligible timings."
+        - name: frametime_over_cutoff_max_ms
+          type: double
+          metric_type: gauge
+          unit: ms
+          description: "Maximum of the observed per-interval MangoHud over-cutoff maxima. Absent when no eligible sample exceeded the cutoff."
         - name: bottleneck_dominant
           type: keyword
           description: "Most frequent bottleneck classification during the session"
