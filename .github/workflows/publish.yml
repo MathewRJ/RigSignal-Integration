@@ -136,10 +136,29 @@ jobs:
         run: sha256sum -c install.sh.sha256
 
       # REQUIRED: RigSignal S8 must publish artifact attestations for these release assets.
+      # Pin the source ref and release.yml signer to the installer tag. A path-only
+      # signer accepts any ref. The tag ref is the sole signer revision constraint.
+      # gh >= 2.102.0 fixes signer-workflow prefix matching and source-ref case folding.
       - name: Verify published installer attestation
         working-directory: installer-release
         run: |
-          if ! gh attestation verify install.sh -R MathewRJ/RigSignal; then
+          gh_version_is_supported() {
+            local first_line="${1%%$'\n'*}"
+            local version_pattern='^gh version ((0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*))( \([^()]+\))?$'
+            [[ "$first_line" =~ $version_pattern ]] || return 1
+            printf '%s\n' '2.102.0' "${BASH_REMATCH[1]}" | LC_ALL=C sort --version-sort --check=quiet
+          }
+
+          if ! gh_version=$(gh --version) || ! gh_version_is_supported "$gh_version"; then
+            echo "::error::Installer attestation verification requires gh 2.102.0 or newer with a recognizable release version."
+            exit 1
+          fi
+
+          installer_ref="refs/tags/v${INSTALLER_VERSION}"
+          if ! gh attestation verify install.sh -R MathewRJ/RigSignal \
+            --source-ref "$installer_ref" \
+            --signer-workflow "MathewRJ/RigSignal/.github/workflows/release.yml@${installer_ref}" \
+            --deny-self-hosted-runners; then
             echo "::error::RigSignal release v${INSTALLER_VERSION} installer lacks a verifiable artifact attestation; S8 must publish release asset attestations."
             exit 1
           fi
