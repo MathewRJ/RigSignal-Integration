@@ -1,3 +1,56 @@
+- version: "0.7.0"
+  changes:
+    - description: >
+        Require Kibana 9.4.3 or newer within version 9. Not tried on an older
+        Kibana; if you already run 0.6.0 there, keep it for now.
+      type: breaking-change
+      link: https://github.com/MathewRJ/RigSignal-Integration/pull/6
+    - description: >
+        Replace the five dashboards with RigSignal's own. They now read the
+        data of every namespace; until now 46 panels read only the namespace
+        "default" and left out all others. New are the "Smoothness
+        Scorecard", the "Driver / Proton Compatibility Matrix" and the
+        "Thermal & Power Envelope". The links to the other dashboards now
+        stand in a row of their own under the text of each dashboard. They
+        open in the same tab, take the time range along and stay in the
+        Kibana space you are in. The update replaces your own edits to
+        these five dashboards; a copy you saved as a new dashboard stays.
+      type: enhancement
+      link: https://github.com/MathewRJ/RigSignal-Integration/pull/6
+    - description: >
+        Leave out runs of the agent that were no session of a game. "Session
+        History" and "Per-Session Performance" show a session only if a game was
+        recognised or FPS were measured in it. "Sessions Played" (Overview),
+        "Sessions" (Game Performance) and "Hardware Configurations Seen" count
+        it if a game was recognised or frames were recorded. "Dominant
+        Bottleneck by Session" counts sessions with a summary, if that has a
+        game or FPS. So you can see fewer sessions than before. One without a
+        game's name is called "unknown game" in the two tables of sessions.
+        "Per-Session Performance" has one row per session. Four panels in
+        Software Stack can still count such runs: "Total Distinct Sessions",
+        "Session Count by Kernel Version" and the two by audio backend.
+      type: bugfix
+      link: https://github.com/MathewRJ/RigSignal-Integration/pull/6
+    - description: >
+        In "Runqueue Latency Avg vs Max" and "Thread Scheduler Summary",
+        "Runqueue Avg" is now the average; it was the highest average. "Total
+        Hours" and "Total Hours Played" are now called "Hours recorded": both
+        also add up runs of the agent without a game, so they can say more than
+        was played.
+      type: bugfix
+      link: https://github.com/MathewRJ/RigSignal-Integration/pull/6
+    - description: >
+        Eleven panels leave the System Health dashboard. Six of them, the
+        per-thread scheduler panels, are now in Engine & Diagnostics. Five are
+        gone: "Power State Over Time", "Power Profile Over Time", "System
+        Memory Usage Over Time", "Storage Throughput Over Time" and a
+        placeholder text. The panel for the game's memory no longer shows the
+        memory used in percent. Also gone are "Peak Avg FPS" in Software
+        Stack and four "Field unavailable" texts in Engine & Diagnostics,
+        whose filters for game, graphics API and driver give way to one for
+        the session. The data streams themselves are unchanged.
+      type: breaking-change
+      link: https://github.com/MathewRJ/RigSignal-Integration/pull/6
 - version: "0.6.0"
   changes:
     - description: >

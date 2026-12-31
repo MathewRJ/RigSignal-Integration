@@ -4,7 +4,7 @@ Real-time gaming telemetry for Elasticsearch. Captures FPS, frame timing percent
 
 ## Requirements
 
-- Elasticsearch 8.13+ or Elastic Cloud Serverless
+- Kibana 9.4.3 or newer (version 9) with Elasticsearch
 - [rigsignal-agent](https://github.com/MathewRJ/RigSignal/releases) installed on the gaming machine
 - An API key with `create_doc` + `auto_configure` on `metrics-rigsignal.*` and `logs-rigsignal.*`
 
@@ -45,8 +45,8 @@ When a session ends, `rigsignal.summary.frametime_over_cutoff_count` sums observ
 
 ## Dashboards
 
-- **Player Overview** — session history and top games
+- **Overview** — session history and top games
 - **Game Performance** — FPS trends, frame timing, stutter analysis
-- **Game Engine** — eBPF kernel traces, shader compile detection
-- **Hardware Environment** — thermal and power headroom
-- **Software Environment** — driver versions, OS context, audio health
+- **Engine & Diagnostics** — eBPF kernel traces, per-thread CPU scheduling
+- **System Health** — temperatures, power draw and memory use
+- **Software Stack** — driver versions, OS context, audio backends

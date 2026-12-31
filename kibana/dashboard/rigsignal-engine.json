@@ -1,452 +1,463 @@
 {
   "attributes": {
     "controlGroupInput": {
-      "chainingSystem": "HIERARCHICAL",
-      "controlStyle": "oneLine",
-      "ignoreParentSettingsJSON": "{\"ignoreFilters\":false,\"ignoreQuery\":false,\"ignoreTimerange\":false,\"ignoreValidations\":false}",
-      "panelsJSON": "{\"115f5128-23ab-c7ed-9b23-5aee87bb20a3\":{\"explicitInput\":{\"enhancements\":{},\"fieldName\":\"rigsignal.game.name\",\"id\":\"115f5128-23ab-c7ed-9b23-5aee87bb20a3\",\"title\":\"Game\"},\"grow\":true,\"order\":0,\"type\":\"optionsListControl\",\"width\":\"medium\"},\"b9153a8d-d6fa-59d1-aa9f-f995eac87a76\":{\"explicitInput\":{\"enhancements\":{},\"fieldName\":\"rigsignal.game.graphics_api\",\"id\":\"b9153a8d-d6fa-59d1-aa9f-f995eac87a76\",\"title\":\"Graphics API\"},\"grow\":true,\"order\":1,\"type\":\"optionsListControl\",\"width\":\"medium\"},\"e30ff8b3-07c2-8264-583d-a43236e1aa8d\":{\"explicitInput\":{\"enhancements\":{},\"fieldName\":\"rigsignal.hardware.gpu.driver_version\",\"id\":\"e30ff8b3-07c2-8264-583d-a43236e1aa8d\",\"title\":\"GPU Driver\"},\"grow\":true,\"order\":2,\"type\":\"optionsListControl\",\"width\":\"medium\"}}"
+      "panelsJSON": "{\"3dbfe6aa-b96e-4d43-943e-b3c3ea39cf3c\":{\"explicitInput\":{\"enhancements\":{},\"fieldName\":\"rigsignal.session.id\",\"id\":\"3dbfe6aa-b96e-4d43-943e-b3c3ea39cf3c\",\"title\":\"Session id (eBPF)\"},\"grow\":true,\"order\":0,\"type\":\"optionsListControl\",\"width\":\"medium\"}}"
     },
     "description": "Low-level eBPF telemetry from the GPU pipeline and CPU scheduler. Requires the RigSignal eBPF daemon running with kernel tracing enabled.",
     "kibanaSavedObjectMeta": {
-      "searchSourceJSON": {}
+      "searchSourceJSON": {
+        "filter": [],
+        "query": {
+          "language": "kuery",
+          "query": ""
+        }
+      }
     },
     "optionsJSON": {
-      "hidePanelTitles": false,
-      "hidePanelBorders": false,
-      "useMargins": true,
       "autoApplyFilters": true,
+      "hidePanelBorders": false,
+      "hidePanelTitles": false,
       "syncColors": false,
       "syncCursor": true,
-      "syncTooltips": false
+      "syncTooltips": false,
+      "useMargins": true
     },
     "panelsJSON": [
       {
-        "type": "markdown",
         "embeddableConfig": {
-          "content": "## Engine & Diagnostics\nLow-level eBPF telemetry from the GPU pipeline and CPU scheduler. These panels require the RigSignal eBPF daemon running with kernel tracing enabled. Use the game and driver filters to isolate a specific configuration. Correlate GPU fence spikes with frame-time drops on **[Game Performance](/app/dashboards#/view/rigsignal-game-perf)**, and thermal throttle on **[System Health](/app/dashboards#/view/rigsignal-system-health)**.",
+          "content": "## Engine & Diagnostics\nLow-level eBPF telemetry from the GPU pipeline and CPU scheduler. These panels require the RigSignal eBPF daemon running with kernel tracing enabled. Use the Session id control to scope to one eBPF session (system-wide eBPF docs carry no game or driver fields). Correlate GPU fence spikes with frame-time drops on **Game Performance**, and thermal throttle on **System Health**.",
+          "enhancements": {},
           "settings": {
             "open_links_in_new_tab": true
           }
+        },
+        "gridData": {
+          "h": 5,
+          "i": "122d36e2-557b-419f-b3a8-703c305c8699",
+          "w": 48,
+          "x": 0,
+          "y": 0
         },
         "panelIndex": "122d36e2-557b-419f-b3a8-703c305c8699",
-        "gridData": {
-          "x": 0,
-          "y": 0,
-          "w": 48,
-          "h": 5,
-          "i": "122d36e2-557b-419f-b3a8-703c305c8699"
-        }
+        "type": "markdown"
       },
       {
-        "type": "vis",
+        "embeddableConfig": {
+          "layout": "horizontal",
+          "links": [
+            {
+              "type": "dashboardLink",
+              "label": "Game Performance",
+              "destinationRefName": "link_c88770f9-daa4-5ed0-acba-e75476a1c427_dashboard",
+              "options": {
+                "open_in_new_tab": false,
+                "use_filters": false,
+                "use_time_range": true
+              }
+            },
+            {
+              "type": "dashboardLink",
+              "label": "System Health",
+              "destinationRefName": "link_bef4c3ee-e7d0-5856-9168-9a0e22e41ca7_dashboard",
+              "options": {
+                "open_in_new_tab": false,
+                "use_filters": false,
+                "use_time_range": true
+              }
+            }
+          ]
+        },
+        "gridData": {
+          "h": 2,
+          "i": "fa4bdd20-f8e9-5d9c-bc05-55e7bfeb28b3",
+          "w": 48,
+          "x": 0,
+          "y": 5
+        },
+        "panelIndex": "fa4bdd20-f8e9-5d9c-bc05-55e7bfeb28b3",
+        "type": "links"
+      },
+      {
         "embeddableConfig": {
           "attributes": {
-            "visualizationType": "lnsMetric",
-            "title": "",
             "references": [],
             "state": {
+              "adHocDataViews": {
+                "metrics-rigsignal.ebpf-default-@timestamp": {
+                  "allowHidden": false,
+                  "allowNoIndex": false,
+                  "fieldAttrs": {},
+                  "fieldFormats": {},
+                  "id": "metrics-rigsignal.ebpf-default-@timestamp",
+                  "name": "metrics-rigsignal.ebpf*",
+                  "runtimeFieldMap": {},
+                  "sourceFilters": [],
+                  "timeFieldName": "@timestamp",
+                  "title": "metrics-rigsignal.ebpf*",
+                  "type": "esql"
+                }
+              },
               "datasourceStates": {
                 "textBased": {
                   "layers": {
                     "layer_0": {
-                      "index": "metrics-rigsignal.ebpf-default-@timestamp",
-                      "query": {
-                        "esql": "FROM metrics-rigsignal.ebpf-default\n| WHERE @timestamp >= ?_tstart AND @timestamp < ?_tend\n| WHERE rigsignal.ebpf.probe == \"gpu_fence\"\n| STATS `Avg GPU Fence Latency (µs)` = AVG(rigsignal.ebpf.gpu_fence.latency_avg_us)"
-                      },
-                      "timeField": "@timestamp",
                       "columns": [
                         {
                           "columnId": "metric_accessor_metric",
+                          "customLabel": true,
                           "fieldName": "Avg GPU Fence Latency (µs)",
                           "label": "Avg GPU Fence Latency",
-                          "customLabel": true,
-                          "params": {
-                            "format": {
-                              "id": "duration",
-                              "params": {
-                                "decimals": 2,
-                                "fromUnit": "microseconds",
-                                "toUnit": "microseconds",
-                                "suffix": " µs"
-                              }
-                            }
-                          },
                           "meta": {
                             "type": "number"
+                          },
+                          "params": {
+                            "format": {
+                              "id": "number",
+                              "params": {
+                                "pattern": "0,0.00"
+                              }
+                            }
                           }
                         }
                       ],
-                      "ignoreGlobalFilters": false
+                      "ignoreGlobalFilters": false,
+                      "index": "metrics-rigsignal.ebpf-default-@timestamp",
+                      "query": {
+                        "esql": "FROM metrics-rigsignal.ebpf*\n| WHERE @timestamp >= ?_tstart AND @timestamp < ?_tend\n| WHERE rigsignal.ebpf.probe == \"gpu_fence\"\n| STATS `Avg GPU Fence Latency (µs)` = AVG(rigsignal.ebpf.gpu_fence.latency_avg_us)"
+                      },
+                      "timeField": "@timestamp"
                     }
                   }
                 }
               },
+              "filters": [],
               "internalReferences": [
                 {
-                  "type": "index-pattern",
                   "id": "metrics-rigsignal.ebpf-default-@timestamp",
-                  "name": "indexpattern-datasource-layer-layer_0"
+                  "name": "indexpattern-datasource-layer-layer_0",
+                  "type": "index-pattern"
                 }
               ],
+              "query": {
+                "esql": "FROM metrics-rigsignal.ebpf*\n| WHERE @timestamp >= ?_tstart AND @timestamp < ?_tend\n| WHERE rigsignal.ebpf.probe == \"gpu_fence\"\n| STATS `Avg GPU Fence Latency (µs)` = AVG(rigsignal.ebpf.gpu_fence.latency_avg_us)"
+              },
               "visualization": {
                 "layerId": "layer_0",
                 "layerType": "data",
                 "metricAccessor": "metric_accessor_metric",
                 "showBar": false
-              },
-              "adHocDataViews": {
-                "metrics-rigsignal.ebpf-default-@timestamp": {
-                  "id": "metrics-rigsignal.ebpf-default-@timestamp",
-                  "title": "metrics-rigsignal.ebpf-default",
-                  "name": "metrics-rigsignal.ebpf-default",
-                  "timeFieldName": "@timestamp",
-                  "sourceFilters": [],
-                  "fieldFormats": {},
-                  "runtimeFieldMap": {},
-                  "fieldAttrs": {},
-                  "allowNoIndex": false,
-                  "allowHidden": false,
-                  "type": "esql"
-                }
-              },
-              "query": {
-                "esql": "FROM metrics-rigsignal.ebpf-default\n| WHERE @timestamp >= ?_tstart AND @timestamp < ?_tend\n| WHERE rigsignal.ebpf.probe == \"gpu_fence\"\n| STATS `Avg GPU Fence Latency (µs)` = AVG(rigsignal.ebpf.gpu_fence.latency_avg_us)"
-              },
-              "filters": []
-            }
-          }
+              }
+            },
+            "title": "",
+            "visualizationType": "lnsMetric"
+          },
+          "enhancements": {},
+          "type": "vis"
         },
-        "panelIndex": "07b8c113-9028-4b8c-8945-e58bb90dd6b7",
         "gridData": {
-          "x": 0,
-          "y": 0,
-          "w": 8,
           "h": 5,
           "i": "07b8c113-9028-4b8c-8945-e58bb90dd6b7",
-          "sectionId": "b2f7c771-25b5-47b9-aa04-9c0d4dbcc538"
-        }
+          "sectionId": "b2f7c771-25b5-47b9-aa04-9c0d4dbcc538",
+          "w": 8,
+          "x": 0,
+          "y": 0
+        },
+        "panelIndex": "07b8c113-9028-4b8c-8945-e58bb90dd6b7",
+        "type": "vis",
+        "version": "8.9.0"
       },
       {
-        "type": "vis",
         "embeddableConfig": {
           "attributes": {
-            "visualizationType": "lnsMetric",
-            "title": "",
             "references": [],
             "state": {
+              "adHocDataViews": {
+                "metrics-rigsignal.ebpf-default-@timestamp": {
+                  "allowHidden": false,
+                  "allowNoIndex": false,
+                  "fieldAttrs": {},
+                  "fieldFormats": {},
+                  "id": "metrics-rigsignal.ebpf-default-@timestamp",
+                  "name": "metrics-rigsignal.ebpf*",
+                  "runtimeFieldMap": {},
+                  "sourceFilters": [],
+                  "timeFieldName": "@timestamp",
+                  "title": "metrics-rigsignal.ebpf*",
+                  "type": "esql"
+                }
+              },
               "datasourceStates": {
                 "textBased": {
                   "layers": {
                     "layer_0": {
-                      "index": "metrics-rigsignal.ebpf-default-@timestamp",
-                      "query": {
-                        "esql": "FROM metrics-rigsignal.ebpf-default\n| WHERE @timestamp >= ?_tstart AND @timestamp < ?_tend\n| WHERE rigsignal.ebpf.probe == \"gpu_sched\"\n| STATS `Avg GPU Sched Latency (µs)` = AVG(rigsignal.ebpf.gpu_sched.latency_avg_us)"
-                      },
-                      "timeField": "@timestamp",
                       "columns": [
                         {
                           "columnId": "metric_accessor_metric",
-                          "fieldName": "Avg GPU Sched Latency (µs)",
-                          "label": "Avg GPU Sched Latency",
                           "customLabel": true,
-                          "params": {
-                            "format": {
-                              "id": "duration",
-                              "params": {
-                                "decimals": 2,
-                                "fromUnit": "microseconds",
-                                "toUnit": "microseconds",
-                                "suffix": " µs"
-                              }
-                            }
-                          },
+                          "fieldName": "Avg GPU Sched Latency (µs) (probe pending)",
+                          "label": "Avg GPU Sched Latency",
                           "meta": {
                             "type": "number"
+                          },
+                          "params": {
+                            "format": {
+                              "id": "number",
+                              "params": {
+                                "pattern": "0,0.00"
+                              }
+                            }
                           }
                         }
                       ],
-                      "ignoreGlobalFilters": false
+                      "ignoreGlobalFilters": false,
+                      "index": "metrics-rigsignal.ebpf-default-@timestamp",
+                      "query": {
+                        "esql": "FROM metrics-rigsignal.ebpf*\n| WHERE @timestamp >= ?_tstart AND @timestamp < ?_tend\n| WHERE rigsignal.ebpf.probe == \"gpu_sched\"\n| STATS `Avg GPU Sched Latency (µs) (probe pending)` = AVG(rigsignal.ebpf.gpu_sched.latency_avg_us)"
+                      },
+                      "timeField": "@timestamp"
                     }
                   }
                 }
               },
+              "filters": [],
               "internalReferences": [
                 {
-                  "type": "index-pattern",
                   "id": "metrics-rigsignal.ebpf-default-@timestamp",
-                  "name": "indexpattern-datasource-layer-layer_0"
+                  "name": "indexpattern-datasource-layer-layer_0",
+                  "type": "index-pattern"
                 }
               ],
+              "query": {
+                "esql": "FROM metrics-rigsignal.ebpf*\n| WHERE @timestamp >= ?_tstart AND @timestamp < ?_tend\n| WHERE rigsignal.ebpf.probe == \"gpu_sched\"\n| STATS `Avg GPU Sched Latency (µs) (probe pending)` = AVG(rigsignal.ebpf.gpu_sched.latency_avg_us)"
+              },
               "visualization": {
+                "applyColorTo": "value",
                 "layerId": "layer_0",
                 "layerType": "data",
                 "metricAccessor": "metric_accessor_metric",
-                "applyColorTo": "value",
                 "showBar": false
-              },
-              "adHocDataViews": {
-                "metrics-rigsignal.ebpf-default-@timestamp": {
-                  "id": "metrics-rigsignal.ebpf-default-@timestamp",
-                  "title": "metrics-rigsignal.ebpf-default",
-                  "name": "metrics-rigsignal.ebpf-default",
-                  "timeFieldName": "@timestamp",
-                  "sourceFilters": [],
-                  "fieldFormats": {},
-                  "runtimeFieldMap": {},
-                  "fieldAttrs": {},
-                  "allowNoIndex": false,
-                  "allowHidden": false,
-                  "type": "esql"
-                }
-              },
-              "query": {
-                "esql": "FROM metrics-rigsignal.ebpf-default\n| WHERE @timestamp >= ?_tstart AND @timestamp < ?_tend\n| WHERE rigsignal.ebpf.probe == \"gpu_sched\"\n| STATS `Avg GPU Sched Latency (µs)` = AVG(rigsignal.ebpf.gpu_sched.latency_avg_us)"
-              },
-              "filters": []
-            }
-          }
+              }
+            },
+            "title": "",
+            "visualizationType": "lnsMetric"
+          },
+          "enhancements": {},
+          "type": "vis"
         },
-        "panelIndex": "51969bf5-d44a-4ba6-8351-d1ce0b964938",
         "gridData": {
-          "x": 8,
-          "y": 0,
-          "w": 8,
           "h": 5,
           "i": "51969bf5-d44a-4ba6-8351-d1ce0b964938",
-          "sectionId": "b2f7c771-25b5-47b9-aa04-9c0d4dbcc538"
-        }
+          "sectionId": "b2f7c771-25b5-47b9-aa04-9c0d4dbcc538",
+          "w": 8,
+          "x": 8,
+          "y": 0
+        },
+        "panelIndex": "51969bf5-d44a-4ba6-8351-d1ce0b964938",
+        "type": "vis",
+        "version": "8.9.0"
       },
       {
-        "type": "vis",
         "embeddableConfig": {
           "attributes": {
-            "visualizationType": "lnsMetric",
-            "title": "",
             "references": [],
             "state": {
+              "adHocDataViews": {
+                "metrics-rigsignal.ebpf-default-@timestamp": {
+                  "allowHidden": false,
+                  "allowNoIndex": false,
+                  "fieldAttrs": {},
+                  "fieldFormats": {},
+                  "id": "metrics-rigsignal.ebpf-default-@timestamp",
+                  "name": "metrics-rigsignal.ebpf*",
+                  "runtimeFieldMap": {},
+                  "sourceFilters": [],
+                  "timeFieldName": "@timestamp",
+                  "title": "metrics-rigsignal.ebpf*",
+                  "type": "esql"
+                }
+              },
               "datasourceStates": {
                 "textBased": {
                   "layers": {
                     "layer_0": {
-                      "index": "metrics-rigsignal.ebpf-default-@timestamp",
-                      "query": {
-                        "esql": "FROM metrics-rigsignal.ebpf-default\n| WHERE @timestamp >= ?_tstart AND @timestamp < ?_tend\n| WHERE rigsignal.ebpf.probe == \"schedlatency\"\n| STATS `Avg Runqueue Latency (µs)` = AVG(rigsignal.ebpf.runqueue.latency_avg_us)"
-                      },
-                      "timeField": "@timestamp",
                       "columns": [
                         {
                           "columnId": "metric_accessor_metric",
+                          "customLabel": true,
                           "fieldName": "Avg Runqueue Latency (µs)",
                           "label": "Avg Runqueue Latency",
-                          "customLabel": true,
-                          "params": {
-                            "format": {
-                              "id": "duration",
-                              "params": {
-                                "decimals": 2,
-                                "fromUnit": "microseconds",
-                                "toUnit": "microseconds",
-                                "suffix": " µs"
-                              }
-                            }
-                          },
                           "meta": {
                             "type": "number"
+                          },
+                          "params": {
+                            "format": {
+                              "id": "number",
+                              "params": {
+                                "pattern": "0,0.00"
+                              }
+                            }
                           }
                         }
                       ],
-                      "ignoreGlobalFilters": false
+                      "ignoreGlobalFilters": false,
+                      "index": "metrics-rigsignal.ebpf-default-@timestamp",
+                      "query": {
+                        "esql": "FROM metrics-rigsignal.ebpf*\n| WHERE @timestamp >= ?_tstart AND @timestamp < ?_tend\n| WHERE rigsignal.ebpf.probe == \"schedlatency\"\n| STATS `Avg Runqueue Latency (µs)` = AVG(rigsignal.ebpf.runqueue.latency_avg_us)"
+                      },
+                      "timeField": "@timestamp"
                     }
                   }
                 }
               },
+              "filters": [],
               "internalReferences": [
                 {
-                  "type": "index-pattern",
                   "id": "metrics-rigsignal.ebpf-default-@timestamp",
-                  "name": "indexpattern-datasource-layer-layer_0"
+                  "name": "indexpattern-datasource-layer-layer_0",
+                  "type": "index-pattern"
                 }
               ],
+              "query": {
+                "esql": "FROM metrics-rigsignal.ebpf*\n| WHERE @timestamp >= ?_tstart AND @timestamp < ?_tend\n| WHERE rigsignal.ebpf.probe == \"schedlatency\"\n| STATS `Avg Runqueue Latency (µs)` = AVG(rigsignal.ebpf.runqueue.latency_avg_us)"
+              },
               "visualization": {
                 "layerId": "layer_0",
                 "layerType": "data",
                 "metricAccessor": "metric_accessor_metric",
                 "showBar": false
-              },
+              }
+            },
+            "title": "",
+            "visualizationType": "lnsMetric"
+          },
+          "enhancements": {},
+          "type": "vis"
+        },
+        "gridData": {
+          "h": 5,
+          "i": "6ba5f9be-203f-4f46-a9de-742a56452cc5",
+          "sectionId": "b2f7c771-25b5-47b9-aa04-9c0d4dbcc538",
+          "w": 8,
+          "x": 16,
+          "y": 0
+        },
+        "panelIndex": "6ba5f9be-203f-4f46-a9de-742a56452cc5",
+        "type": "vis",
+        "version": "8.9.0"
+      },
+      {
+        "embeddableConfig": {
+          "attributes": {
+            "references": [],
+            "state": {
               "adHocDataViews": {
                 "metrics-rigsignal.ebpf-default-@timestamp": {
-                  "id": "metrics-rigsignal.ebpf-default-@timestamp",
-                  "title": "metrics-rigsignal.ebpf-default",
-                  "name": "metrics-rigsignal.ebpf-default",
-                  "timeFieldName": "@timestamp",
-                  "sourceFilters": [],
-                  "fieldFormats": {},
-                  "runtimeFieldMap": {},
-                  "fieldAttrs": {},
-                  "allowNoIndex": false,
                   "allowHidden": false,
+                  "allowNoIndex": false,
+                  "fieldAttrs": {},
+                  "fieldFormats": {},
+                  "id": "metrics-rigsignal.ebpf-default-@timestamp",
+                  "name": "metrics-rigsignal.ebpf*",
+                  "runtimeFieldMap": {},
+                  "sourceFilters": [],
+                  "timeFieldName": "@timestamp",
+                  "title": "metrics-rigsignal.ebpf*",
                   "type": "esql"
                 }
               },
-              "query": {
-                "esql": "FROM metrics-rigsignal.ebpf-default\n| WHERE @timestamp >= ?_tstart AND @timestamp < ?_tend\n| WHERE rigsignal.ebpf.probe == \"schedlatency\"\n| STATS `Avg Runqueue Latency (µs)` = AVG(rigsignal.ebpf.runqueue.latency_avg_us)"
-              },
-              "filters": []
-            }
-          }
-        },
-        "panelIndex": "6ba5f9be-203f-4f46-a9de-742a56452cc5",
-        "gridData": {
-          "x": 16,
-          "y": 0,
-          "w": 8,
-          "h": 5,
-          "i": "6ba5f9be-203f-4f46-a9de-742a56452cc5",
-          "sectionId": "b2f7c771-25b5-47b9-aa04-9c0d4dbcc538"
-        }
-      },
-      {
-        "type": "vis",
-        "embeddableConfig": {
-          "attributes": {
-            "visualizationType": "lnsMetric",
-            "title": "",
-            "references": [],
-            "state": {
               "datasourceStates": {
                 "textBased": {
                   "layers": {
                     "layer_0": {
-                      "index": "metrics-rigsignal.ebpf-default-@timestamp",
-                      "query": {
-                        "esql": "FROM metrics-rigsignal.ebpf-default\n| WHERE @timestamp >= ?_tstart AND @timestamp < ?_tend\n| WHERE rigsignal.ebpf.probe == \"bio\"\n| STATS `Avg I/O Latency (µs)` = AVG(rigsignal.ebpf.bio.latency_avg_us)"
-                      },
-                      "timeField": "@timestamp",
                       "columns": [
                         {
                           "columnId": "metric_accessor_metric",
+                          "customLabel": true,
                           "fieldName": "Avg I/O Latency (µs)",
                           "label": "Avg Block I/O Latency",
-                          "customLabel": true,
-                          "params": {
-                            "format": {
-                              "id": "duration",
-                              "params": {
-                                "decimals": 2,
-                                "fromUnit": "microseconds",
-                                "toUnit": "microseconds",
-                                "suffix": " µs"
-                              }
-                            }
-                          },
                           "meta": {
                             "type": "number"
+                          },
+                          "params": {
+                            "format": {
+                              "id": "number",
+                              "params": {
+                                "pattern": "0,0.00"
+                              }
+                            }
                           }
                         }
                       ],
-                      "ignoreGlobalFilters": false
+                      "ignoreGlobalFilters": false,
+                      "index": "metrics-rigsignal.ebpf-default-@timestamp",
+                      "query": {
+                        "esql": "FROM metrics-rigsignal.ebpf*\n| WHERE @timestamp >= ?_tstart AND @timestamp < ?_tend\n| WHERE rigsignal.ebpf.probe == \"bio\"\n| STATS `Avg I/O Latency (µs)` = AVG(rigsignal.ebpf.bio.latency_avg_us)"
+                      },
+                      "timeField": "@timestamp"
                     }
                   }
                 }
               },
+              "filters": [],
               "internalReferences": [
                 {
-                  "type": "index-pattern",
                   "id": "metrics-rigsignal.ebpf-default-@timestamp",
-                  "name": "indexpattern-datasource-layer-layer_0"
+                  "name": "indexpattern-datasource-layer-layer_0",
+                  "type": "index-pattern"
                 }
               ],
+              "query": {
+                "esql": "FROM metrics-rigsignal.ebpf*\n| WHERE @timestamp >= ?_tstart AND @timestamp < ?_tend\n| WHERE rigsignal.ebpf.probe == \"bio\"\n| STATS `Avg I/O Latency (µs)` = AVG(rigsignal.ebpf.bio.latency_avg_us)"
+              },
               "visualization": {
                 "layerId": "layer_0",
                 "layerType": "data",
                 "metricAccessor": "metric_accessor_metric",
                 "showBar": false
-              },
-              "adHocDataViews": {
-                "metrics-rigsignal.ebpf-default-@timestamp": {
-                  "id": "metrics-rigsignal.ebpf-default-@timestamp",
-                  "title": "metrics-rigsignal.ebpf-default",
-                  "name": "metrics-rigsignal.ebpf-default",
-                  "timeFieldName": "@timestamp",
-                  "sourceFilters": [],
-                  "fieldFormats": {},
-                  "runtimeFieldMap": {},
-                  "fieldAttrs": {},
-                  "allowNoIndex": false,
-                  "allowHidden": false,
-                  "type": "esql"
-                }
-              },
-              "query": {
-                "esql": "FROM metrics-rigsignal.ebpf-default\n| WHERE @timestamp >= ?_tstart AND @timestamp < ?_tend\n| WHERE rigsignal.ebpf.probe == \"bio\"\n| STATS `Avg I/O Latency (µs)` = AVG(rigsignal.ebpf.bio.latency_avg_us)"
-              },
-              "filters": []
-            }
-          }
+              }
+            },
+            "title": "",
+            "visualizationType": "lnsMetric"
+          },
+          "enhancements": {},
+          "type": "vis"
         },
-        "panelIndex": "730ca3af-c803-4314-9f72-5a61d9f81a01",
         "gridData": {
-          "x": 24,
-          "y": 0,
-          "w": 8,
           "h": 5,
           "i": "730ca3af-c803-4314-9f72-5a61d9f81a01",
-          "sectionId": "b2f7c771-25b5-47b9-aa04-9c0d4dbcc538"
-        }
-      },
-      {
-        "type": "markdown",
-        "embeddableConfig": {
-          "content": "### Avg Futex Latency\n_Field unavailable_\n\n`futex` latency fields are not present in the live eBPF mapping.",
-          "settings": {
-            "open_links_in_new_tab": true
-          }
-        },
-        "panelIndex": "c8cbebaa-a8fd-43dc-8e43-302a121a45ad",
-        "gridData": {
-          "x": 32,
-          "y": 0,
+          "sectionId": "b2f7c771-25b5-47b9-aa04-9c0d4dbcc538",
           "w": 8,
-          "h": 5,
-          "i": "c8cbebaa-a8fd-43dc-8e43-302a121a45ad",
-          "sectionId": "b2f7c771-25b5-47b9-aa04-9c0d4dbcc538"
-        }
-      },
-      {
-        "type": "markdown",
-        "embeddableConfig": {
-          "content": "### Avg Stutter Severity\n_Field unavailable_\n\n`stutter` severity fields are not present in the live eBPF mapping.",
-          "settings": {
-            "open_links_in_new_tab": true
-          }
+          "x": 24,
+          "y": 0
         },
-        "panelIndex": "3e97c12f-2e82-4471-86b2-d693c2bf2710",
-        "gridData": {
-          "x": 40,
-          "y": 0,
-          "w": 8,
-          "h": 5,
-          "i": "3e97c12f-2e82-4471-86b2-d693c2bf2710",
-          "sectionId": "b2f7c771-25b5-47b9-aa04-9c0d4dbcc538"
-        }
-      },
-      {
+        "panelIndex": "730ca3af-c803-4314-9f72-5a61d9f81a01",
         "type": "vis",
+        "version": "8.9.0"
+      },
+      {
         "embeddableConfig": {
-          "title": "GPU Pipeline Latency Over Time — Avg GPU Fence & Sched Latency (µs)",
           "attributes": {
-            "visualizationType": "lnsXY",
-            "title": "",
+            "references": [],
             "state": {
+              "adHocDataViews": {
+                "metrics-rigsignal.ebpf-default-@timestamp": {
+                  "allowHidden": false,
+                  "allowNoIndex": false,
+                  "fieldAttrs": {},
+                  "fieldFormats": {},
+                  "id": "metrics-rigsignal.ebpf-default-@timestamp",
+                  "name": "metrics-rigsignal.ebpf*",
+                  "runtimeFieldMap": {},
+                  "sourceFilters": [],
+                  "timeFieldName": "@timestamp",
+                  "title": "metrics-rigsignal.ebpf*",
+                  "type": "esql"
+                }
+              },
               "datasourceStates": {
                 "textBased": {
                   "layers": {
                     "line_0": {
-                      "index": "metrics-rigsignal.ebpf-default-@timestamp",
-                      "query": {
-                        "esql": "FROM metrics-rigsignal.ebpf-default\n| WHERE @timestamp >= ?_tstart AND @timestamp < ?_tend\n| WHERE rigsignal.ebpf.probe IN (\"gpu_fence\", \"gpu_sched\")\n| STATS `GPU Fence Avg (µs)` = AVG(rigsignal.ebpf.gpu_fence.latency_avg_us), `GPU Sched Avg (µs)` = AVG(rigsignal.ebpf.gpu_sched.latency_avg_us) BY `time` = BUCKET(@timestamp, 50, ?_tstart, ?_tend)"
-                      },
-                      "timeField": "@timestamp",
                       "columns": [
                         {
                           "columnId": "line_x",
@@ -457,140 +468,143 @@
                         },
                         {
                           "columnId": "line_y_0",
+                          "customLabel": true,
                           "fieldName": "GPU Fence Avg (µs)",
                           "label": "GPU Fence Avg",
-                          "customLabel": true,
-                          "params": {
-                            "format": {
-                              "id": "duration",
-                              "params": {
-                                "decimals": 2,
-                                "fromUnit": "microseconds",
-                                "toUnit": "milliseconds"
-                              }
-                            }
-                          },
                           "meta": {
                             "type": "number"
+                          },
+                          "params": {
+                            "format": {
+                              "id": "number",
+                              "params": {
+                                "compact": false,
+                                "decimals": 2,
+                                "suffix": " µs"
+                              }
+                            }
                           }
                         },
                         {
                           "columnId": "line_y_1",
+                          "customLabel": true,
                           "fieldName": "GPU Sched Avg (µs)",
                           "label": "GPU Sched Avg",
-                          "customLabel": true,
-                          "params": {
-                            "format": {
-                              "id": "duration",
-                              "params": {
-                                "decimals": 2,
-                                "fromUnit": "microseconds",
-                                "toUnit": "milliseconds"
-                              }
-                            }
-                          },
                           "meta": {
                             "type": "number"
+                          },
+                          "params": {
+                            "format": {
+                              "id": "number",
+                              "params": {
+                                "compact": false,
+                                "decimals": 2,
+                                "suffix": " µs"
+                              }
+                            }
                           }
                         }
                       ],
-                      "ignoreGlobalFilters": false
+                      "ignoreGlobalFilters": false,
+                      "index": "metrics-rigsignal.ebpf-default-@timestamp",
+                      "query": {
+                        "esql": "FROM metrics-rigsignal.ebpf*\n| WHERE @timestamp >= ?_tstart AND @timestamp < ?_tend\n| WHERE rigsignal.ebpf.probe IN (\"gpu_fence\", \"gpu_sched\")\n| STATS `GPU Fence Avg (µs)` = AVG(rigsignal.ebpf.gpu_fence.latency_avg_us), `GPU Sched Avg (µs)` = AVG(rigsignal.ebpf.gpu_sched.latency_avg_us) BY `time` = BUCKET(@timestamp, 50, ?_tstart, ?_tend)"
+                      },
+                      "timeField": "@timestamp"
                     }
                   }
                 }
               },
+              "filters": [],
               "internalReferences": [
                 {
-                  "type": "index-pattern",
                   "id": "metrics-rigsignal.ebpf-default-@timestamp",
-                  "name": "indexpattern-datasource-layer-line_0"
+                  "name": "indexpattern-datasource-layer-line_0",
+                  "type": "index-pattern"
                 }
               ],
+              "query": {
+                "esql": "FROM metrics-rigsignal.ebpf*\n| WHERE @timestamp >= ?_tstart AND @timestamp < ?_tend\n| WHERE rigsignal.ebpf.probe IN (\"gpu_fence\", \"gpu_sched\")\n| STATS `GPU Fence Avg (µs)` = AVG(rigsignal.ebpf.gpu_fence.latency_avg_us), `GPU Sched Avg (µs)` = AVG(rigsignal.ebpf.gpu_sched.latency_avg_us) BY `time` = BUCKET(@timestamp, 50, ?_tstart, ?_tend)"
+              },
               "visualization": {
-                "preferredSeriesType": "line",
-                "legend": {
-                  "isVisible": true,
-                  "position": "bottom"
-                },
                 "axisTitlesVisibilitySettings": {
                   "x": false,
                   "yLeft": false,
                   "yRight": true
+                },
+                "layers": [
+                  {
+                    "accessors": [
+                      "line_y_0",
+                      "line_y_1"
+                    ],
+                    "layerId": "line_0",
+                    "layerType": "data",
+                    "seriesType": "line",
+                    "xAccessor": "line_x",
+                    "yConfig": [
+                      {
+                        "axisMode": "left",
+                        "forAccessor": "line_y_0"
+                      },
+                      {
+                        "axisMode": "left",
+                        "forAccessor": "line_y_1"
+                      }
+                    ]
+                  }
+                ],
+                "legend": {
+                  "isVisible": true,
+                  "position": "bottom"
                 },
                 "pointVisibility": "never",
-                "layers": [
-                  {
-                    "layerId": "line_0",
-                    "accessors": [
-                      "line_y_0",
-                      "line_y_1"
-                    ],
-                    "layerType": "data",
-                    "seriesType": "line",
-                    "xAccessor": "line_x",
-                    "yConfig": [
-                      {
-                        "axisMode": "left",
-                        "forAccessor": "line_y_0"
-                      },
-                      {
-                        "axisMode": "left",
-                        "forAccessor": "line_y_1"
-                      }
-                    ]
-                  }
-                ]
-              },
-              "adHocDataViews": {
-                "metrics-rigsignal.ebpf-default-@timestamp": {
-                  "id": "metrics-rigsignal.ebpf-default-@timestamp",
-                  "title": "metrics-rigsignal.ebpf-default",
-                  "name": "metrics-rigsignal.ebpf-default",
-                  "timeFieldName": "@timestamp",
-                  "sourceFilters": [],
-                  "fieldFormats": {},
-                  "runtimeFieldMap": {},
-                  "fieldAttrs": {},
-                  "allowNoIndex": false,
-                  "allowHidden": false,
-                  "type": "esql"
-                }
-              },
-              "query": {
-                "esql": "FROM metrics-rigsignal.ebpf-default\n| WHERE @timestamp >= ?_tstart AND @timestamp < ?_tend\n| WHERE rigsignal.ebpf.probe IN (\"gpu_fence\", \"gpu_sched\")\n| STATS `GPU Fence Avg (µs)` = AVG(rigsignal.ebpf.gpu_fence.latency_avg_us), `GPU Sched Avg (µs)` = AVG(rigsignal.ebpf.gpu_sched.latency_avg_us) BY `time` = BUCKET(@timestamp, 50, ?_tstart, ?_tend)"
-              },
-              "filters": []
+                "preferredSeriesType": "line"
+              }
             },
-            "references": []
-          }
+            "title": "",
+            "visualizationType": "lnsXY"
+          },
+          "enhancements": {},
+          "type": "vis"
         },
-        "panelIndex": "64806b8e-d72c-498c-8ea6-f5ce7f901f46",
         "gridData": {
-          "x": 0,
-          "y": 0,
-          "w": 48,
           "h": 12,
           "i": "64806b8e-d72c-498c-8ea6-f5ce7f901f46",
-          "sectionId": "a3677173-5ae3-4e36-bcad-760667c607d4"
-        }
+          "sectionId": "a3677173-5ae3-4e36-bcad-760667c607d4",
+          "w": 48,
+          "x": 0,
+          "y": 0
+        },
+        "panelIndex": "64806b8e-d72c-498c-8ea6-f5ce7f901f46",
+        "title": "GPU Pipeline Latency Over Time — Avg GPU Fence & Sched Latency (µs)",
+        "type": "vis",
+        "version": "8.9.0"
       },
       {
-        "type": "vis",
         "embeddableConfig": {
-          "title": "CPU Scheduler Latency Over Time — Runqueue Avg & Max (µs)",
           "attributes": {
-            "visualizationType": "lnsXY",
-            "title": "",
+            "references": [],
             "state": {
+              "adHocDataViews": {
+                "metrics-rigsignal.ebpf-default-@timestamp": {
+                  "allowHidden": false,
+                  "allowNoIndex": false,
+                  "fieldAttrs": {},
+                  "fieldFormats": {},
+                  "id": "metrics-rigsignal.ebpf-default-@timestamp",
+                  "name": "metrics-rigsignal.ebpf*",
+                  "runtimeFieldMap": {},
+                  "sourceFilters": [],
+                  "timeFieldName": "@timestamp",
+                  "title": "metrics-rigsignal.ebpf*",
+                  "type": "esql"
+                }
+              },
               "datasourceStates": {
                 "textBased": {
                   "layers": {
                     "line_0": {
-                      "index": "metrics-rigsignal.ebpf-default-@timestamp",
-                      "query": {
-                        "esql": "FROM metrics-rigsignal.ebpf-default\n| WHERE @timestamp >= ?_tstart AND @timestamp < ?_tend\n| WHERE rigsignal.ebpf.probe == \"schedlatency\"\n| STATS `Runqueue Avg (µs)` = AVG(rigsignal.ebpf.runqueue.latency_avg_us), `Runqueue Max (µs)` = MAX(rigsignal.ebpf.runqueue.latency_max_us) BY `time` = BUCKET(@timestamp, 50, ?_tstart, ?_tend)"
-                      },
-                      "timeField": "@timestamp",
                       "columns": [
                         {
                           "columnId": "line_x",
@@ -601,61 +615,65 @@
                         },
                         {
                           "columnId": "line_y_0",
+                          "customLabel": true,
                           "fieldName": "Runqueue Avg (µs)",
                           "label": "Runqueue Avg",
-                          "customLabel": true,
-                          "params": {
-                            "format": {
-                              "id": "duration",
-                              "params": {
-                                "decimals": 2,
-                                "fromUnit": "microseconds",
-                                "toUnit": "microseconds"
-                              }
-                            }
-                          },
                           "meta": {
                             "type": "number"
+                          },
+                          "params": {
+                            "format": {
+                              "id": "number",
+                              "params": {
+                                "compact": false,
+                                "decimals": 2,
+                                "suffix": " µs"
+                              }
+                            }
                           }
                         },
                         {
                           "columnId": "line_y_1",
+                          "customLabel": true,
                           "fieldName": "Runqueue Max (µs)",
                           "label": "Runqueue Max",
-                          "customLabel": true,
-                          "params": {
-                            "format": {
-                              "id": "duration",
-                              "params": {
-                                "decimals": 2,
-                                "fromUnit": "microseconds",
-                                "toUnit": "microseconds"
-                              }
-                            }
-                          },
                           "meta": {
                             "type": "number"
+                          },
+                          "params": {
+                            "format": {
+                              "id": "number",
+                              "params": {
+                                "compact": false,
+                                "decimals": 2,
+                                "suffix": " µs"
+                              }
+                            }
                           }
                         }
                       ],
-                      "ignoreGlobalFilters": false
+                      "ignoreGlobalFilters": false,
+                      "index": "metrics-rigsignal.ebpf-default-@timestamp",
+                      "query": {
+                        "esql": "FROM metrics-rigsignal.ebpf*\n| WHERE @timestamp >= ?_tstart AND @timestamp < ?_tend\n| WHERE rigsignal.ebpf.probe == \"schedlatency\"\n| STATS `Runqueue Avg (µs)` = AVG(rigsignal.ebpf.runqueue.latency_avg_us), `Runqueue Max (µs)` = MAX(rigsignal.ebpf.runqueue.latency_max_us) BY `time` = BUCKET(@timestamp, 50, ?_tstart, ?_tend)"
+                      },
+                      "timeField": "@timestamp"
                     }
                   }
                 }
               },
+              "filters": [],
               "internalReferences": [
                 {
-                  "type": "index-pattern",
                   "id": "metrics-rigsignal.ebpf-default-@timestamp",
-                  "name": "indexpattern-datasource-layer-line_0"
+                  "name": "indexpattern-datasource-layer-line_0",
+                  "type": "index-pattern"
                 }
               ],
+              "query": {
+                "esql": "FROM metrics-rigsignal.ebpf*\n| WHERE @timestamp >= ?_tstart AND @timestamp < ?_tend\n| WHERE rigsignal.ebpf.probe == \"schedlatency\"\n| STATS `Runqueue Avg (µs)` = AVG(rigsignal.ebpf.runqueue.latency_avg_us), `Runqueue Max (µs)` = MAX(rigsignal.ebpf.runqueue.latency_max_us) BY `time` = BUCKET(@timestamp, 50, ?_tstart, ?_tend)"
+              },
               "visualization": {
-                "preferredSeriesType": "line",
-                "legend": {
-                  "isVisible": true,
-                  "position": "bottom"
-                },
                 "axisTitlesVisibilitySettings": {
                   "x": false,
                   "yLeft": false,
@@ -663,11 +681,11 @@
                 },
                 "layers": [
                   {
-                    "layerId": "line_0",
                     "accessors": [
                       "line_y_0",
                       "line_y_1"
                     ],
+                    "layerId": "line_0",
                     "layerType": "data",
                     "seriesType": "line",
                     "xAccessor": "line_x",
@@ -682,58 +700,57 @@
                       }
                     ]
                   }
-                ]
-              },
-              "adHocDataViews": {
-                "metrics-rigsignal.ebpf-default-@timestamp": {
-                  "id": "metrics-rigsignal.ebpf-default-@timestamp",
-                  "title": "metrics-rigsignal.ebpf-default",
-                  "name": "metrics-rigsignal.ebpf-default",
-                  "timeFieldName": "@timestamp",
-                  "sourceFilters": [],
-                  "fieldFormats": {},
-                  "runtimeFieldMap": {},
-                  "fieldAttrs": {},
-                  "allowNoIndex": false,
-                  "allowHidden": false,
-                  "type": "esql"
-                }
-              },
-              "query": {
-                "esql": "FROM metrics-rigsignal.ebpf-default\n| WHERE @timestamp >= ?_tstart AND @timestamp < ?_tend\n| WHERE rigsignal.ebpf.probe == \"schedlatency\"\n| STATS `Runqueue Avg (µs)` = AVG(rigsignal.ebpf.runqueue.latency_avg_us), `Runqueue Max (µs)` = MAX(rigsignal.ebpf.runqueue.latency_max_us) BY `time` = BUCKET(@timestamp, 50, ?_tstart, ?_tend)"
-              },
-              "filters": []
+                ],
+                "legend": {
+                  "isVisible": true,
+                  "position": "bottom"
+                },
+                "preferredSeriesType": "line"
+              }
             },
-            "references": []
-          }
+            "title": "",
+            "visualizationType": "lnsXY"
+          },
+          "enhancements": {},
+          "type": "vis"
         },
-        "panelIndex": "4dea3d1c-d5e6-4dfe-a121-e94ec182978f",
         "gridData": {
-          "x": 0,
-          "y": 0,
-          "w": 24,
           "h": 12,
           "i": "4dea3d1c-d5e6-4dfe-a121-e94ec182978f",
-          "sectionId": "73f0bf57-c36b-48d7-93ee-fab08aba3601"
-        }
+          "sectionId": "73f0bf57-c36b-48d7-93ee-fab08aba3601",
+          "w": 24,
+          "x": 0,
+          "y": 0
+        },
+        "panelIndex": "4dea3d1c-d5e6-4dfe-a121-e94ec182978f",
+        "title": "CPU Scheduler Latency Over Time — Runqueue Avg & Max (µs)",
+        "type": "vis",
+        "version": "8.9.0"
       },
       {
-        "type": "vis",
         "embeddableConfig": {
-          "title": "CCX Cross-Node Migrations Over Time",
           "attributes": {
-            "visualizationType": "lnsXY",
-            "title": "",
+            "references": [],
             "state": {
+              "adHocDataViews": {
+                "metrics-rigsignal.ebpf-default-@timestamp": {
+                  "allowHidden": false,
+                  "allowNoIndex": false,
+                  "fieldAttrs": {},
+                  "fieldFormats": {},
+                  "id": "metrics-rigsignal.ebpf-default-@timestamp",
+                  "name": "metrics-rigsignal.ebpf*",
+                  "runtimeFieldMap": {},
+                  "sourceFilters": [],
+                  "timeFieldName": "@timestamp",
+                  "title": "metrics-rigsignal.ebpf*",
+                  "type": "esql"
+                }
+              },
               "datasourceStates": {
                 "textBased": {
                   "layers": {
                     "line_0": {
-                      "index": "metrics-rigsignal.ebpf-default-@timestamp",
-                      "query": {
-                        "esql": "FROM metrics-rigsignal.ebpf-default\n| WHERE @timestamp >= ?_tstart AND @timestamp < ?_tend\n| STATS `CCX Cross Migrations` = SUM(rigsignal.ebpf.migration.ccx_cross_count), `Total Migrations` = SUM(rigsignal.ebpf.migration.total_count) BY `time` = BUCKET(@timestamp, 50, ?_tstart, ?_tend)"
-                      },
-                      "timeField": "@timestamp",
                       "columns": [
                         {
                           "columnId": "line_x",
@@ -744,41 +761,45 @@
                         },
                         {
                           "columnId": "line_y_0",
+                          "customLabel": true,
                           "fieldName": "CCX Cross Migrations",
                           "label": "CCX Cross Migrations",
-                          "customLabel": true,
                           "meta": {
                             "type": "number"
                           }
                         },
                         {
                           "columnId": "line_y_1",
+                          "customLabel": true,
                           "fieldName": "Total Migrations",
                           "label": "Total Migrations",
-                          "customLabel": true,
                           "meta": {
                             "type": "number"
                           }
                         }
                       ],
-                      "ignoreGlobalFilters": false
+                      "ignoreGlobalFilters": false,
+                      "index": "metrics-rigsignal.ebpf-default-@timestamp",
+                      "query": {
+                        "esql": "FROM metrics-rigsignal.ebpf*\n| WHERE @timestamp >= ?_tstart AND @timestamp < ?_tend\n| STATS `CCX Cross Migrations` = SUM(rigsignal.ebpf.migration.ccx_cross_count), `Total Migrations` = SUM(rigsignal.ebpf.migration.total_count) BY `time` = BUCKET(@timestamp, 50, ?_tstart, ?_tend)"
+                      },
+                      "timeField": "@timestamp"
                     }
                   }
                 }
               },
+              "filters": [],
               "internalReferences": [
                 {
-                  "type": "index-pattern",
                   "id": "metrics-rigsignal.ebpf-default-@timestamp",
-                  "name": "indexpattern-datasource-layer-line_0"
+                  "name": "indexpattern-datasource-layer-line_0",
+                  "type": "index-pattern"
                 }
               ],
+              "query": {
+                "esql": "FROM metrics-rigsignal.ebpf*\n| WHERE @timestamp >= ?_tstart AND @timestamp < ?_tend\n| STATS `CCX Cross Migrations` = SUM(rigsignal.ebpf.migration.ccx_cross_count), `Total Migrations` = SUM(rigsignal.ebpf.migration.total_count) BY `time` = BUCKET(@timestamp, 50, ?_tstart, ?_tend)"
+              },
               "visualization": {
-                "preferredSeriesType": "line",
-                "legend": {
-                  "isVisible": true,
-                  "position": "bottom"
-                },
                 "axisTitlesVisibilitySettings": {
                   "x": false,
                   "yLeft": false,
@@ -786,11 +807,11 @@
                 },
                 "layers": [
                   {
-                    "layerId": "line_0",
                     "accessors": [
                       "line_y_0",
                       "line_y_1"
                     ],
+                    "layerId": "line_0",
                     "layerType": "data",
                     "seriesType": "line",
                     "xAccessor": "line_x",
@@ -805,58 +826,57 @@
                       }
                     ]
                   }
-                ]
-              },
-              "adHocDataViews": {
-                "metrics-rigsignal.ebpf-default-@timestamp": {
-                  "id": "metrics-rigsignal.ebpf-default-@timestamp",
-                  "title": "metrics-rigsignal.ebpf-default",
-                  "name": "metrics-rigsignal.ebpf-default",
-                  "timeFieldName": "@timestamp",
-                  "sourceFilters": [],
-                  "fieldFormats": {},
-                  "runtimeFieldMap": {},
-                  "fieldAttrs": {},
-                  "allowNoIndex": false,
-                  "allowHidden": false,
-                  "type": "esql"
-                }
-              },
-              "query": {
-                "esql": "FROM metrics-rigsignal.ebpf-default\n| WHERE @timestamp >= ?_tstart AND @timestamp < ?_tend\n| STATS `CCX Cross Migrations` = SUM(rigsignal.ebpf.migration.ccx_cross_count), `Total Migrations` = SUM(rigsignal.ebpf.migration.total_count) BY `time` = BUCKET(@timestamp, 50, ?_tstart, ?_tend)"
-              },
-              "filters": []
+                ],
+                "legend": {
+                  "isVisible": true,
+                  "position": "bottom"
+                },
+                "preferredSeriesType": "line"
+              }
             },
-            "references": []
-          }
+            "title": "",
+            "visualizationType": "lnsXY"
+          },
+          "enhancements": {},
+          "type": "vis"
         },
-        "panelIndex": "0cdefbc1-5c86-4689-809a-e3cecaa84c5a",
         "gridData": {
-          "x": 24,
-          "y": 0,
-          "w": 24,
           "h": 12,
           "i": "0cdefbc1-5c86-4689-809a-e3cecaa84c5a",
-          "sectionId": "73f0bf57-c36b-48d7-93ee-fab08aba3601"
-        }
+          "sectionId": "73f0bf57-c36b-48d7-93ee-fab08aba3601",
+          "w": 24,
+          "x": 24,
+          "y": 0
+        },
+        "panelIndex": "0cdefbc1-5c86-4689-809a-e3cecaa84c5a",
+        "title": "CCX Cross-Node Migrations Over Time",
+        "type": "vis",
+        "version": "8.9.0"
       },
       {
-        "type": "vis",
         "embeddableConfig": {
-          "title": "Block I/O Latency Over Time (µs)",
           "attributes": {
-            "visualizationType": "lnsXY",
-            "title": "",
+            "references": [],
             "state": {
+              "adHocDataViews": {
+                "metrics-rigsignal.ebpf-default-@timestamp": {
+                  "allowHidden": false,
+                  "allowNoIndex": false,
+                  "fieldAttrs": {},
+                  "fieldFormats": {},
+                  "id": "metrics-rigsignal.ebpf-default-@timestamp",
+                  "name": "metrics-rigsignal.ebpf*",
+                  "runtimeFieldMap": {},
+                  "sourceFilters": [],
+                  "timeFieldName": "@timestamp",
+                  "title": "metrics-rigsignal.ebpf*",
+                  "type": "esql"
+                }
+              },
               "datasourceStates": {
                 "textBased": {
                   "layers": {
                     "line_0": {
-                      "index": "metrics-rigsignal.ebpf-default-@timestamp",
-                      "query": {
-                        "esql": "FROM metrics-rigsignal.ebpf-default\n| WHERE @timestamp >= ?_tstart AND @timestamp < ?_tend\n| WHERE rigsignal.ebpf.probe == \"bio\"\n| STATS `BIO Avg (µs)` = AVG(rigsignal.ebpf.bio.latency_avg_us), `BIO Max (µs)` = MAX(rigsignal.ebpf.bio.latency_max_us) BY `time` = BUCKET(@timestamp, 50, ?_tstart, ?_tend)"
-                      },
-                      "timeField": "@timestamp",
                       "columns": [
                         {
                           "columnId": "line_x",
@@ -867,61 +887,65 @@
                         },
                         {
                           "columnId": "line_y_0",
+                          "customLabel": true,
                           "fieldName": "BIO Avg (µs)",
                           "label": "BIO Avg",
-                          "customLabel": true,
-                          "params": {
-                            "format": {
-                              "id": "duration",
-                              "params": {
-                                "decimals": 2,
-                                "fromUnit": "microseconds",
-                                "toUnit": "milliseconds"
-                              }
-                            }
-                          },
                           "meta": {
                             "type": "number"
+                          },
+                          "params": {
+                            "format": {
+                              "id": "number",
+                              "params": {
+                                "compact": false,
+                                "decimals": 2,
+                                "suffix": " µs"
+                              }
+                            }
                           }
                         },
                         {
                           "columnId": "line_y_1",
+                          "customLabel": true,
                           "fieldName": "BIO Max (µs)",
                           "label": "BIO Max",
-                          "customLabel": true,
-                          "params": {
-                            "format": {
-                              "id": "duration",
-                              "params": {
-                                "decimals": 2,
-                                "fromUnit": "microseconds",
-                                "toUnit": "milliseconds"
-                              }
-                            }
-                          },
                           "meta": {
                             "type": "number"
+                          },
+                          "params": {
+                            "format": {
+                              "id": "number",
+                              "params": {
+                                "compact": false,
+                                "decimals": 2,
+                                "suffix": " µs"
+                              }
+                            }
                           }
                         }
                       ],
-                      "ignoreGlobalFilters": false
+                      "ignoreGlobalFilters": false,
+                      "index": "metrics-rigsignal.ebpf-default-@timestamp",
+                      "query": {
+                        "esql": "FROM metrics-rigsignal.ebpf*\n| WHERE @timestamp >= ?_tstart AND @timestamp < ?_tend\n| WHERE rigsignal.ebpf.probe == \"bio\"\n| STATS `BIO Avg (µs)` = AVG(rigsignal.ebpf.bio.latency_avg_us), `BIO Max (µs)` = MAX(rigsignal.ebpf.bio.latency_max_us) BY `time` = BUCKET(@timestamp, 50, ?_tstart, ?_tend)"
+                      },
+                      "timeField": "@timestamp"
                     }
                   }
                 }
               },
+              "filters": [],
               "internalReferences": [
                 {
-                  "type": "index-pattern",
                   "id": "metrics-rigsignal.ebpf-default-@timestamp",
-                  "name": "indexpattern-datasource-layer-line_0"
+                  "name": "indexpattern-datasource-layer-line_0",
+                  "type": "index-pattern"
                 }
               ],
+              "query": {
+                "esql": "FROM metrics-rigsignal.ebpf*\n| WHERE @timestamp >= ?_tstart AND @timestamp < ?_tend\n| WHERE rigsignal.ebpf.probe == \"bio\"\n| STATS `BIO Avg (µs)` = AVG(rigsignal.ebpf.bio.latency_avg_us), `BIO Max (µs)` = MAX(rigsignal.ebpf.bio.latency_max_us) BY `time` = BUCKET(@timestamp, 50, ?_tstart, ?_tend)"
+              },
               "visualization": {
-                "preferredSeriesType": "line",
-                "legend": {
-                  "isVisible": true,
-                  "position": "bottom"
-                },
                 "axisTitlesVisibilitySettings": {
                   "x": false,
                   "yLeft": false,
@@ -929,11 +953,11 @@
                 },
                 "layers": [
                   {
-                    "layerId": "line_0",
                     "accessors": [
                       "line_y_0",
                       "line_y_1"
                     ],
+                    "layerId": "line_0",
                     "layerType": "data",
                     "seriesType": "line",
                     "xAccessor": "line_x",
@@ -948,58 +972,57 @@
                       }
                     ]
                   }
-                ]
-              },
-              "adHocDataViews": {
-                "metrics-rigsignal.ebpf-default-@timestamp": {
-                  "id": "metrics-rigsignal.ebpf-default-@timestamp",
-                  "title": "metrics-rigsignal.ebpf-default",
-                  "name": "metrics-rigsignal.ebpf-default",
-                  "timeFieldName": "@timestamp",
-                  "sourceFilters": [],
-                  "fieldFormats": {},
-                  "runtimeFieldMap": {},
-                  "fieldAttrs": {},
-                  "allowNoIndex": false,
-                  "allowHidden": false,
-                  "type": "esql"
-                }
-              },
-              "query": {
-                "esql": "FROM metrics-rigsignal.ebpf-default\n| WHERE @timestamp >= ?_tstart AND @timestamp < ?_tend\n| WHERE rigsignal.ebpf.probe == \"bio\"\n| STATS `BIO Avg (µs)` = AVG(rigsignal.ebpf.bio.latency_avg_us), `BIO Max (µs)` = MAX(rigsignal.ebpf.bio.latency_max_us) BY `time` = BUCKET(@timestamp, 50, ?_tstart, ?_tend)"
-              },
-              "filters": []
+                ],
+                "legend": {
+                  "isVisible": true,
+                  "position": "bottom"
+                },
+                "preferredSeriesType": "line"
+              }
             },
-            "references": []
-          }
+            "title": "",
+            "visualizationType": "lnsXY"
+          },
+          "enhancements": {},
+          "type": "vis"
         },
-        "panelIndex": "9ff72881-5071-45eb-9197-3affeada3a0e",
         "gridData": {
-          "x": 0,
-          "y": 0,
-          "w": 24,
           "h": 12,
           "i": "9ff72881-5071-45eb-9197-3affeada3a0e",
-          "sectionId": "49b968ea-1033-4596-bf23-dde622b57fdb"
-        }
+          "sectionId": "49b968ea-1033-4596-bf23-dde622b57fdb",
+          "w": 24,
+          "x": 0,
+          "y": 0
+        },
+        "panelIndex": "9ff72881-5071-45eb-9197-3affeada3a0e",
+        "title": "Block I/O Latency Over Time (µs)",
+        "type": "vis",
+        "version": "8.9.0"
       },
       {
-        "type": "vis",
         "embeddableConfig": {
-          "title": "VFS Read and Write Average Latency Over Time",
           "attributes": {
-            "visualizationType": "lnsXY",
-            "title": "",
+            "references": [],
             "state": {
+              "adHocDataViews": {
+                "metrics-rigsignal.ebpf-default-@timestamp": {
+                  "allowHidden": false,
+                  "allowNoIndex": false,
+                  "fieldAttrs": {},
+                  "fieldFormats": {},
+                  "id": "metrics-rigsignal.ebpf-default-@timestamp",
+                  "name": "metrics-rigsignal.ebpf*",
+                  "runtimeFieldMap": {},
+                  "sourceFilters": [],
+                  "timeFieldName": "@timestamp",
+                  "title": "metrics-rigsignal.ebpf*",
+                  "type": "esql"
+                }
+              },
               "datasourceStates": {
                 "textBased": {
                   "layers": {
                     "line_0": {
-                      "index": "metrics-rigsignal.ebpf-default-@timestamp",
-                      "query": {
-                        "esql": "FROM metrics-rigsignal.ebpf-default\n| WHERE @timestamp >= ?_tstart AND @timestamp < ?_tend\n| WHERE rigsignal.ebpf.probe == \"vfs\"\n| STATS `VFS Read Avg (µs)` = AVG(rigsignal.ebpf.vfs.read.latency_avg_us), `VFS Write Avg (µs)` = AVG(rigsignal.ebpf.vfs.write.latency_avg_us) BY `time` = BUCKET(@timestamp, 50, ?_tstart, ?_tend)"
-                      },
-                      "timeField": "@timestamp",
                       "columns": [
                         {
                           "columnId": "line_x",
@@ -1010,61 +1033,65 @@
                         },
                         {
                           "columnId": "line_y_0",
+                          "customLabel": true,
                           "fieldName": "VFS Read Avg (µs)",
                           "label": "VFS Read Avg",
-                          "customLabel": true,
-                          "params": {
-                            "format": {
-                              "id": "duration",
-                              "params": {
-                                "decimals": 2,
-                                "fromUnit": "microseconds",
-                                "toUnit": "milliseconds"
-                              }
-                            }
-                          },
                           "meta": {
                             "type": "number"
+                          },
+                          "params": {
+                            "format": {
+                              "id": "number",
+                              "params": {
+                                "compact": false,
+                                "decimals": 2,
+                                "suffix": " µs"
+                              }
+                            }
                           }
                         },
                         {
                           "columnId": "line_y_1",
+                          "customLabel": true,
                           "fieldName": "VFS Write Avg (µs)",
                           "label": "VFS Write Avg",
-                          "customLabel": true,
-                          "params": {
-                            "format": {
-                              "id": "duration",
-                              "params": {
-                                "decimals": 2,
-                                "fromUnit": "microseconds",
-                                "toUnit": "milliseconds"
-                              }
-                            }
-                          },
                           "meta": {
                             "type": "number"
+                          },
+                          "params": {
+                            "format": {
+                              "id": "number",
+                              "params": {
+                                "compact": false,
+                                "decimals": 2,
+                                "suffix": " µs"
+                              }
+                            }
                           }
                         }
                       ],
-                      "ignoreGlobalFilters": false
+                      "ignoreGlobalFilters": false,
+                      "index": "metrics-rigsignal.ebpf-default-@timestamp",
+                      "query": {
+                        "esql": "FROM metrics-rigsignal.ebpf*\n| WHERE @timestamp >= ?_tstart AND @timestamp < ?_tend\n| WHERE rigsignal.ebpf.probe == \"vfs\"\n| STATS `VFS Read Avg (µs)` = AVG(rigsignal.ebpf.vfs.read.latency_avg_us), `VFS Write Avg (µs)` = AVG(rigsignal.ebpf.vfs.write.latency_avg_us) BY `time` = BUCKET(@timestamp, 50, ?_tstart, ?_tend)"
+                      },
+                      "timeField": "@timestamp"
                     }
                   }
                 }
               },
+              "filters": [],
               "internalReferences": [
                 {
-                  "type": "index-pattern",
                   "id": "metrics-rigsignal.ebpf-default-@timestamp",
-                  "name": "indexpattern-datasource-layer-line_0"
+                  "name": "indexpattern-datasource-layer-line_0",
+                  "type": "index-pattern"
                 }
               ],
+              "query": {
+                "esql": "FROM metrics-rigsignal.ebpf*\n| WHERE @timestamp >= ?_tstart AND @timestamp < ?_tend\n| WHERE rigsignal.ebpf.probe == \"vfs\"\n| STATS `VFS Read Avg (µs)` = AVG(rigsignal.ebpf.vfs.read.latency_avg_us), `VFS Write Avg (µs)` = AVG(rigsignal.ebpf.vfs.write.latency_avg_us) BY `time` = BUCKET(@timestamp, 50, ?_tstart, ?_tend)"
+              },
               "visualization": {
-                "preferredSeriesType": "line",
-                "legend": {
-                  "isVisible": true,
-                  "position": "bottom"
-                },
                 "axisTitlesVisibilitySettings": {
                   "x": false,
                   "yLeft": false,
@@ -1072,11 +1099,11 @@
                 },
                 "layers": [
                   {
-                    "layerId": "line_0",
                     "accessors": [
                       "line_y_0",
                       "line_y_1"
                     ],
+                    "layerId": "line_0",
                     "layerType": "data",
                     "seriesType": "line",
                     "xAccessor": "line_x",
@@ -1091,58 +1118,57 @@
                       }
                     ]
                   }
-                ]
-              },
+                ],
+                "legend": {
+                  "isVisible": true,
+                  "position": "bottom"
+                },
+                "preferredSeriesType": "line"
+              }
+            },
+            "title": "",
+            "visualizationType": "lnsXY"
+          },
+          "enhancements": {},
+          "type": "vis"
+        },
+        "gridData": {
+          "h": 12,
+          "i": "fe99d7fb-1b23-438d-a326-f93be604fa0a",
+          "sectionId": "49b968ea-1033-4596-bf23-dde622b57fdb",
+          "w": 24,
+          "x": 24,
+          "y": 0
+        },
+        "panelIndex": "fe99d7fb-1b23-438d-a326-f93be604fa0a",
+        "title": "VFS Read and Write Average Latency Over Time",
+        "type": "vis",
+        "version": "8.9.0"
+      },
+      {
+        "embeddableConfig": {
+          "attributes": {
+            "references": [],
+            "state": {
               "adHocDataViews": {
                 "metrics-rigsignal.ebpf-default-@timestamp": {
-                  "id": "metrics-rigsignal.ebpf-default-@timestamp",
-                  "title": "metrics-rigsignal.ebpf-default",
-                  "name": "metrics-rigsignal.ebpf-default",
-                  "timeFieldName": "@timestamp",
-                  "sourceFilters": [],
-                  "fieldFormats": {},
-                  "runtimeFieldMap": {},
-                  "fieldAttrs": {},
-                  "allowNoIndex": false,
                   "allowHidden": false,
+                  "allowNoIndex": false,
+                  "fieldAttrs": {},
+                  "fieldFormats": {},
+                  "id": "metrics-rigsignal.ebpf-default-@timestamp",
+                  "name": "metrics-rigsignal.ebpf*",
+                  "runtimeFieldMap": {},
+                  "sourceFilters": [],
+                  "timeFieldName": "@timestamp",
+                  "title": "metrics-rigsignal.ebpf*",
                   "type": "esql"
                 }
               },
-              "query": {
-                "esql": "FROM metrics-rigsignal.ebpf-default\n| WHERE @timestamp >= ?_tstart AND @timestamp < ?_tend\n| WHERE rigsignal.ebpf.probe == \"vfs\"\n| STATS `VFS Read Avg (µs)` = AVG(rigsignal.ebpf.vfs.read.latency_avg_us), `VFS Write Avg (µs)` = AVG(rigsignal.ebpf.vfs.write.latency_avg_us) BY `time` = BUCKET(@timestamp, 50, ?_tstart, ?_tend)"
-              },
-              "filters": []
-            },
-            "references": []
-          }
-        },
-        "panelIndex": "fe99d7fb-1b23-438d-a326-f93be604fa0a",
-        "gridData": {
-          "x": 24,
-          "y": 0,
-          "w": 24,
-          "h": 12,
-          "i": "fe99d7fb-1b23-438d-a326-f93be604fa0a",
-          "sectionId": "49b968ea-1033-4596-bf23-dde622b57fdb"
-        }
-      },
-      {
-        "type": "vis",
-        "embeddableConfig": {
-          "title": "IRQ Latency Over Time — Hard IRQ and Soft IRQ Average Latency (µs)",
-          "attributes": {
-            "visualizationType": "lnsXY",
-            "title": "",
-            "state": {
               "datasourceStates": {
                 "textBased": {
                   "layers": {
                     "line_0": {
-                      "index": "metrics-rigsignal.ebpf-default-@timestamp",
-                      "query": {
-                        "esql": "FROM metrics-rigsignal.ebpf-default\n| WHERE @timestamp >= ?_tstart AND @timestamp < ?_tend\n| WHERE rigsignal.ebpf.probe == \"irq\"\n| STATS `Hard IRQ Avg (µs)` = AVG(rigsignal.ebpf.irq.hard_irq.latency_avg_us), `Soft IRQ Avg (µs)` = AVG(rigsignal.ebpf.irq.softirq.latency_avg_us) BY `time` = BUCKET(@timestamp, 50, ?_tstart, ?_tend)"
-                      },
-                      "timeField": "@timestamp",
                       "columns": [
                         {
                           "columnId": "line_x",
@@ -1153,61 +1179,65 @@
                         },
                         {
                           "columnId": "line_y_0",
+                          "customLabel": true,
                           "fieldName": "Hard IRQ Avg (µs)",
                           "label": "Hard IRQ Avg (µs)",
-                          "customLabel": true,
-                          "params": {
-                            "format": {
-                              "id": "duration",
-                              "params": {
-                                "decimals": 2,
-                                "fromUnit": "microseconds",
-                                "toUnit": "microseconds"
-                              }
-                            }
-                          },
                           "meta": {
                             "type": "number"
+                          },
+                          "params": {
+                            "format": {
+                              "id": "number",
+                              "params": {
+                                "compact": false,
+                                "decimals": 2,
+                                "suffix": " µs"
+                              }
+                            }
                           }
                         },
                         {
                           "columnId": "line_y_1",
+                          "customLabel": true,
                           "fieldName": "Soft IRQ Avg (µs)",
                           "label": "Soft IRQ Avg (µs)",
-                          "customLabel": true,
-                          "params": {
-                            "format": {
-                              "id": "duration",
-                              "params": {
-                                "decimals": 2,
-                                "fromUnit": "microseconds",
-                                "toUnit": "microseconds"
-                              }
-                            }
-                          },
                           "meta": {
                             "type": "number"
+                          },
+                          "params": {
+                            "format": {
+                              "id": "number",
+                              "params": {
+                                "compact": false,
+                                "decimals": 2,
+                                "suffix": " µs"
+                              }
+                            }
                           }
                         }
                       ],
-                      "ignoreGlobalFilters": false
+                      "ignoreGlobalFilters": false,
+                      "index": "metrics-rigsignal.ebpf-default-@timestamp",
+                      "query": {
+                        "esql": "FROM metrics-rigsignal.ebpf*\n| WHERE @timestamp >= ?_tstart AND @timestamp < ?_tend\n| WHERE rigsignal.ebpf.probe == \"irq\"\n| STATS `Hard IRQ Avg (µs)` = AVG(rigsignal.ebpf.irq.hard_irq.latency_avg_us), `Soft IRQ Avg (µs)` = AVG(rigsignal.ebpf.irq.softirq.latency_avg_us) BY `time` = BUCKET(@timestamp, 50, ?_tstart, ?_tend)"
+                      },
+                      "timeField": "@timestamp"
                     }
                   }
                 }
               },
+              "filters": [],
               "internalReferences": [
                 {
-                  "type": "index-pattern",
                   "id": "metrics-rigsignal.ebpf-default-@timestamp",
-                  "name": "indexpattern-datasource-layer-line_0"
+                  "name": "indexpattern-datasource-layer-line_0",
+                  "type": "index-pattern"
                 }
               ],
+              "query": {
+                "esql": "FROM metrics-rigsignal.ebpf*\n| WHERE @timestamp >= ?_tstart AND @timestamp < ?_tend\n| WHERE rigsignal.ebpf.probe == \"irq\"\n| STATS `Hard IRQ Avg (µs)` = AVG(rigsignal.ebpf.irq.hard_irq.latency_avg_us), `Soft IRQ Avg (µs)` = AVG(rigsignal.ebpf.irq.softirq.latency_avg_us) BY `time` = BUCKET(@timestamp, 50, ?_tstart, ?_tend)"
+              },
               "visualization": {
-                "preferredSeriesType": "line",
-                "legend": {
-                  "isVisible": true,
-                  "position": "bottom"
-                },
                 "axisTitlesVisibilitySettings": {
                   "x": false,
                   "yLeft": false,
@@ -1215,11 +1245,11 @@
                 },
                 "layers": [
                   {
-                    "layerId": "line_0",
                     "accessors": [
                       "line_y_0",
                       "line_y_1"
                     ],
+                    "layerId": "line_0",
                     "layerType": "data",
                     "seriesType": "line",
                     "xAccessor": "line_x",
@@ -1234,445 +1264,1301 @@
                       }
                     ]
                   }
-                ]
-              },
+                ],
+                "legend": {
+                  "isVisible": true,
+                  "position": "bottom"
+                },
+                "preferredSeriesType": "line"
+              }
+            },
+            "title": "",
+            "visualizationType": "lnsXY"
+          },
+          "enhancements": {},
+          "type": "vis"
+        },
+        "gridData": {
+          "h": 12,
+          "i": "a0bf62d3-6272-4b48-90a6-09de47994fcf",
+          "sectionId": "b1f4dee9-ac14-4bdf-8f2d-413c0307bfe1",
+          "w": 24,
+          "x": 0,
+          "y": 0
+        },
+        "panelIndex": "a0bf62d3-6272-4b48-90a6-09de47994fcf",
+        "title": "IRQ Latency Over Time — Hard IRQ and Soft IRQ Average Latency (µs)",
+        "type": "vis",
+        "version": "8.9.0"
+      },
+      {
+        "embeddableConfig": {
+          "attributes": {
+            "references": [],
+            "state": {
               "adHocDataViews": {
                 "metrics-rigsignal.ebpf-default-@timestamp": {
-                  "id": "metrics-rigsignal.ebpf-default-@timestamp",
-                  "title": "metrics-rigsignal.ebpf-default",
-                  "name": "metrics-rigsignal.ebpf-default",
-                  "timeFieldName": "@timestamp",
-                  "sourceFilters": [],
-                  "fieldFormats": {},
-                  "runtimeFieldMap": {},
-                  "fieldAttrs": {},
-                  "allowNoIndex": false,
                   "allowHidden": false,
+                  "allowNoIndex": false,
+                  "fieldAttrs": {},
+                  "fieldFormats": {},
+                  "id": "metrics-rigsignal.ebpf-default-@timestamp",
+                  "name": "metrics-rigsignal.ebpf*",
+                  "runtimeFieldMap": {},
+                  "sourceFilters": [],
+                  "timeFieldName": "@timestamp",
+                  "title": "metrics-rigsignal.ebpf*",
                   "type": "esql"
                 }
               },
-              "query": {
-                "esql": "FROM metrics-rigsignal.ebpf-default\n| WHERE @timestamp >= ?_tstart AND @timestamp < ?_tend\n| WHERE rigsignal.ebpf.probe == \"irq\"\n| STATS `Hard IRQ Avg (µs)` = AVG(rigsignal.ebpf.irq.hard_irq.latency_avg_us), `Soft IRQ Avg (µs)` = AVG(rigsignal.ebpf.irq.softirq.latency_avg_us) BY `time` = BUCKET(@timestamp, 50, ?_tstart, ?_tend)"
-              },
-              "filters": []
-            },
-            "references": []
-          }
-        },
-        "panelIndex": "a0bf62d3-6272-4b48-90a6-09de47994fcf",
-        "gridData": {
-          "x": 0,
-          "y": 0,
-          "w": 24,
-          "h": 12,
-          "i": "a0bf62d3-6272-4b48-90a6-09de47994fcf",
-          "sectionId": "b1f4dee9-ac14-4bdf-8f2d-413c0307bfe1"
-        }
-      },
-      {
-        "type": "markdown",
-        "embeddableConfig": {
-          "content": "### Futex Contention Over Time\n_Field unavailable_\n\n`futex` contention fields are not present in the live eBPF mapping. This panel will be populated once the RigSignal eBPF daemon exposes futex probe data.",
-          "settings": {
-            "open_links_in_new_tab": true
-          }
-        },
-        "panelIndex": "9aa1823e-c8db-4e87-993b-57781ab1f555",
-        "gridData": {
-          "x": 24,
-          "y": 0,
-          "w": 12,
-          "h": 12,
-          "i": "9aa1823e-c8db-4e87-993b-57781ab1f555",
-          "sectionId": "b1f4dee9-ac14-4bdf-8f2d-413c0307bfe1"
-        }
-      },
-      {
-        "type": "markdown",
-        "embeddableConfig": {
-          "content": "### Stutter Severity Score Over Time\n_Field unavailable_\n\n`stutter` severity score fields are not present in the live eBPF mapping. This panel will be populated once stutter scoring is enabled in the RigSignal daemon.",
-          "settings": {
-            "open_links_in_new_tab": true
-          }
-        },
-        "panelIndex": "33ac270d-1fc9-47f2-a87d-f6c66741ab62",
-        "gridData": {
-          "x": 36,
-          "y": 0,
-          "w": 12,
-          "h": 12,
-          "i": "33ac270d-1fc9-47f2-a87d-f6c66741ab62",
-          "sectionId": "b1f4dee9-ac14-4bdf-8f2d-413c0307bfe1"
-        }
-      },
-      {
-        "type": "vis",
-        "embeddableConfig": {
-          "title": "Engine Profile per Session — Latency & Migration Metrics (sorted by GPU Fence Avg DESC)",
-          "attributes": {
-            "visualizationType": "lnsDatatable",
-            "title": "",
-            "references": [],
-            "version": 2,
-            "state": {
               "datasourceStates": {
                 "textBased": {
                   "layers": {
                     "layer_0": {
-                      "index": "metrics-rigsignal.ebpf-default-@timestamp",
-                      "query": {
-                        "esql": "FROM metrics-rigsignal.ebpf-default\n| WHERE @timestamp >= ?_tstart AND @timestamp < ?_tend\n| STATS\n    `GPU Fence Avg (µs)` = AVG(rigsignal.ebpf.gpu_fence.latency_avg_us),\n    `GPU Fence Max (µs)` = MAX(rigsignal.ebpf.gpu_fence.latency_max_us),\n    `GPU Sched Avg (µs)` = AVG(rigsignal.ebpf.gpu_sched.latency_avg_us),\n    `GPU Sched Max (µs)` = MAX(rigsignal.ebpf.gpu_sched.latency_max_us),\n    `Runqueue Avg (µs)` = AVG(rigsignal.ebpf.runqueue.latency_avg_us),\n    `Runqueue Max (µs)` = MAX(rigsignal.ebpf.runqueue.latency_max_us),\n    `CCX Cross Max` = MAX(rigsignal.ebpf.migration.ccx_cross_count),\n    `BIO Avg (µs)` = AVG(rigsignal.ebpf.bio.latency_avg_us),\n    `BIO Max (µs)` = MAX(rigsignal.ebpf.bio.latency_max_us),\n    `VFS Read Avg (µs)` = AVG(rigsignal.ebpf.vfs.read.latency_avg_us),\n    `VFS Write Avg (µs)` = AVG(rigsignal.ebpf.vfs.write.latency_avg_us)\n    BY `Session ID` = rigsignal.session.id\n| SORT `GPU Fence Avg (µs)` DESC"
-                      },
-                      "timeField": "@timestamp",
                       "columns": [
                         {
                           "columnId": "datatable_accessor_row_0",
+                          "customLabel": true,
                           "fieldName": "Session ID",
                           "label": "Session ID",
-                          "customLabel": true,
                           "meta": {
                             "type": "string"
                           }
                         },
                         {
                           "columnId": "datatable_accessor_metric_0",
-                          "fieldName": "GPU Fence Avg (µs)",
-                          "label": "GPU Fence Avg",
                           "customLabel": true,
-                          "params": {
-                            "format": {
-                              "id": "duration",
-                              "params": {
-                                "decimals": 2,
-                                "fromUnit": "microseconds",
-                                "toUnit": "milliseconds"
-                              }
-                            }
-                          },
+                          "fieldName": "GPU Fence Avg (µs)",
+                          "inMetricDimension": true,
+                          "label": "GPU Fence Avg",
                           "meta": {
                             "type": "number"
                           },
-                          "inMetricDimension": true
+                          "params": {
+                            "format": {
+                              "id": "number",
+                              "params": {
+                                "compact": false,
+                                "decimals": 2,
+                                "suffix": " µs"
+                              }
+                            }
+                          }
                         },
                         {
                           "columnId": "datatable_accessor_metric_1",
-                          "fieldName": "GPU Fence Max (µs)",
-                          "label": "GPU Fence Max",
                           "customLabel": true,
-                          "params": {
-                            "format": {
-                              "id": "duration",
-                              "params": {
-                                "decimals": 2,
-                                "fromUnit": "microseconds",
-                                "toUnit": "milliseconds"
-                              }
-                            }
-                          },
+                          "fieldName": "GPU Fence Max (µs)",
+                          "inMetricDimension": true,
+                          "label": "GPU Fence Max",
                           "meta": {
                             "type": "number"
                           },
-                          "inMetricDimension": true
+                          "params": {
+                            "format": {
+                              "id": "number",
+                              "params": {
+                                "compact": false,
+                                "decimals": 2,
+                                "suffix": " µs"
+                              }
+                            }
+                          }
                         },
                         {
                           "columnId": "datatable_accessor_metric_2",
-                          "fieldName": "GPU Sched Avg (µs)",
-                          "label": "GPU Sched Avg",
                           "customLabel": true,
-                          "params": {
-                            "format": {
-                              "id": "duration",
-                              "params": {
-                                "decimals": 2,
-                                "fromUnit": "microseconds",
-                                "toUnit": "milliseconds"
-                              }
-                            }
-                          },
+                          "fieldName": "GPU Sched Avg (µs)",
+                          "inMetricDimension": true,
+                          "label": "GPU Sched Avg",
                           "meta": {
                             "type": "number"
                           },
-                          "inMetricDimension": true
+                          "params": {
+                            "format": {
+                              "id": "number",
+                              "params": {
+                                "compact": false,
+                                "decimals": 2,
+                                "suffix": " µs"
+                              }
+                            }
+                          }
                         },
                         {
                           "columnId": "datatable_accessor_metric_3",
-                          "fieldName": "GPU Sched Max (µs)",
-                          "label": "GPU Sched Max",
                           "customLabel": true,
-                          "params": {
-                            "format": {
-                              "id": "duration",
-                              "params": {
-                                "decimals": 2,
-                                "fromUnit": "microseconds",
-                                "toUnit": "milliseconds"
-                              }
-                            }
-                          },
+                          "fieldName": "GPU Sched Max (µs)",
+                          "inMetricDimension": true,
+                          "label": "GPU Sched Max",
                           "meta": {
                             "type": "number"
                           },
-                          "inMetricDimension": true
+                          "params": {
+                            "format": {
+                              "id": "number",
+                              "params": {
+                                "compact": false,
+                                "decimals": 2,
+                                "suffix": " µs"
+                              }
+                            }
+                          }
                         },
                         {
                           "columnId": "datatable_accessor_metric_4",
-                          "fieldName": "Runqueue Avg (µs)",
-                          "label": "Runqueue Avg",
                           "customLabel": true,
-                          "params": {
-                            "format": {
-                              "id": "duration",
-                              "params": {
-                                "decimals": 2,
-                                "fromUnit": "microseconds",
-                                "toUnit": "milliseconds"
-                              }
-                            }
-                          },
+                          "fieldName": "Runqueue Avg (µs)",
+                          "inMetricDimension": true,
+                          "label": "Runqueue Avg",
                           "meta": {
                             "type": "number"
                           },
-                          "inMetricDimension": true
+                          "params": {
+                            "format": {
+                              "id": "number",
+                              "params": {
+                                "compact": false,
+                                "decimals": 2,
+                                "suffix": " µs"
+                              }
+                            }
+                          }
                         },
                         {
                           "columnId": "datatable_accessor_metric_5",
-                          "fieldName": "Runqueue Max (µs)",
-                          "label": "Runqueue Max",
                           "customLabel": true,
-                          "params": {
-                            "format": {
-                              "id": "duration",
-                              "params": {
-                                "decimals": 2,
-                                "fromUnit": "microseconds",
-                                "toUnit": "milliseconds"
-                              }
-                            }
-                          },
+                          "fieldName": "Runqueue Max (µs)",
+                          "inMetricDimension": true,
+                          "label": "Runqueue Max",
                           "meta": {
                             "type": "number"
                           },
-                          "inMetricDimension": true
+                          "params": {
+                            "format": {
+                              "id": "number",
+                              "params": {
+                                "compact": false,
+                                "decimals": 2,
+                                "suffix": " µs"
+                              }
+                            }
+                          }
                         },
                         {
                           "columnId": "datatable_accessor_metric_6",
-                          "fieldName": "CCX Cross Max",
-                          "label": "CCX Cross Max",
                           "customLabel": true,
+                          "fieldName": "CCX Cross Max",
+                          "inMetricDimension": true,
+                          "label": "CCX Cross Max",
                           "meta": {
                             "type": "number"
-                          },
-                          "inMetricDimension": true
+                          }
                         },
                         {
                           "columnId": "datatable_accessor_metric_7",
-                          "fieldName": "BIO Avg (µs)",
-                          "label": "BIO Avg",
                           "customLabel": true,
-                          "params": {
-                            "format": {
-                              "id": "duration",
-                              "params": {
-                                "decimals": 2,
-                                "fromUnit": "microseconds",
-                                "toUnit": "milliseconds"
-                              }
-                            }
-                          },
+                          "fieldName": "BIO Avg (µs)",
+                          "inMetricDimension": true,
+                          "label": "BIO Avg",
                           "meta": {
                             "type": "number"
                           },
-                          "inMetricDimension": true
+                          "params": {
+                            "format": {
+                              "id": "number",
+                              "params": {
+                                "compact": false,
+                                "decimals": 2,
+                                "suffix": " µs"
+                              }
+                            }
+                          }
                         },
                         {
                           "columnId": "datatable_accessor_metric_8",
-                          "fieldName": "BIO Max (µs)",
-                          "label": "BIO Max",
                           "customLabel": true,
-                          "params": {
-                            "format": {
-                              "id": "duration",
-                              "params": {
-                                "decimals": 2,
-                                "fromUnit": "microseconds",
-                                "toUnit": "milliseconds"
-                              }
-                            }
-                          },
+                          "fieldName": "BIO Max (µs)",
+                          "inMetricDimension": true,
+                          "label": "BIO Max",
                           "meta": {
                             "type": "number"
                           },
-                          "inMetricDimension": true
+                          "params": {
+                            "format": {
+                              "id": "number",
+                              "params": {
+                                "compact": false,
+                                "decimals": 2,
+                                "suffix": " µs"
+                              }
+                            }
+                          }
                         },
                         {
                           "columnId": "datatable_accessor_metric_9",
-                          "fieldName": "VFS Read Avg (µs)",
-                          "label": "VFS Read Avg",
                           "customLabel": true,
-                          "params": {
-                            "format": {
-                              "id": "duration",
-                              "params": {
-                                "decimals": 2,
-                                "fromUnit": "microseconds",
-                                "toUnit": "milliseconds"
-                              }
-                            }
-                          },
+                          "fieldName": "VFS Read Avg (µs)",
+                          "inMetricDimension": true,
+                          "label": "VFS Read Avg",
                           "meta": {
                             "type": "number"
                           },
-                          "inMetricDimension": true
+                          "params": {
+                            "format": {
+                              "id": "number",
+                              "params": {
+                                "compact": false,
+                                "decimals": 2,
+                                "suffix": " µs"
+                              }
+                            }
+                          }
                         },
                         {
                           "columnId": "datatable_accessor_metric_10",
-                          "fieldName": "VFS Write Avg (µs)",
-                          "label": "VFS Write Avg",
                           "customLabel": true,
-                          "params": {
-                            "format": {
-                              "id": "duration",
-                              "params": {
-                                "decimals": 2,
-                                "fromUnit": "microseconds",
-                                "toUnit": "milliseconds"
-                              }
-                            }
-                          },
+                          "fieldName": "VFS Write Avg (µs)",
+                          "inMetricDimension": true,
+                          "label": "VFS Write Avg",
                           "meta": {
                             "type": "number"
                           },
-                          "inMetricDimension": true
+                          "params": {
+                            "format": {
+                              "id": "number",
+                              "params": {
+                                "compact": false,
+                                "decimals": 2,
+                                "suffix": " µs"
+                              }
+                            }
+                          }
                         }
                       ],
-                      "ignoreGlobalFilters": false
+                      "ignoreGlobalFilters": false,
+                      "index": "metrics-rigsignal.ebpf-default-@timestamp",
+                      "query": {
+                        "esql": "FROM metrics-rigsignal.ebpf*\n| WHERE @timestamp >= ?_tstart AND @timestamp < ?_tend\n| STATS\n    `GPU Fence Avg (µs)` = AVG(rigsignal.ebpf.gpu_fence.latency_avg_us),\n    `GPU Fence Max (µs)` = MAX(rigsignal.ebpf.gpu_fence.latency_max_us),\n    `GPU Sched Avg (µs)` = AVG(rigsignal.ebpf.gpu_sched.latency_avg_us),\n    `GPU Sched Max (µs)` = MAX(rigsignal.ebpf.gpu_sched.latency_max_us),\n    `Runqueue Avg (µs)` = AVG(rigsignal.ebpf.runqueue.latency_avg_us),\n    `Runqueue Max (µs)` = MAX(rigsignal.ebpf.runqueue.latency_max_us),\n    `CCX Cross Max` = MAX(rigsignal.ebpf.migration.ccx_cross_count),\n    `BIO Avg (µs)` = AVG(rigsignal.ebpf.bio.latency_avg_us),\n    `BIO Max (µs)` = MAX(rigsignal.ebpf.bio.latency_max_us),\n    `VFS Read Avg (µs)` = AVG(rigsignal.ebpf.vfs.read.latency_avg_us),\n    `VFS Write Avg (µs)` = AVG(rigsignal.ebpf.vfs.write.latency_avg_us)\n    BY `Session ID` = rigsignal.session.id\n| SORT `GPU Fence Avg (µs)` DESC"
+                      },
+                      "timeField": "@timestamp"
                     }
                   }
                 }
               },
+              "filters": [],
               "internalReferences": [
                 {
-                  "type": "index-pattern",
                   "id": "metrics-rigsignal.ebpf-default-@timestamp",
-                  "name": "indexpattern-datasource-layer-layer_0"
+                  "name": "indexpattern-datasource-layer-layer_0",
+                  "type": "index-pattern"
                 }
               ],
+              "query": {
+                "esql": "FROM metrics-rigsignal.ebpf*\n| WHERE @timestamp >= ?_tstart AND @timestamp < ?_tend\n| STATS\n    `GPU Fence Avg (µs)` = AVG(rigsignal.ebpf.gpu_fence.latency_avg_us),\n    `GPU Fence Max (µs)` = MAX(rigsignal.ebpf.gpu_fence.latency_max_us),\n    `GPU Sched Avg (µs)` = AVG(rigsignal.ebpf.gpu_sched.latency_avg_us),\n    `GPU Sched Max (µs)` = MAX(rigsignal.ebpf.gpu_sched.latency_max_us),\n    `Runqueue Avg (µs)` = AVG(rigsignal.ebpf.runqueue.latency_avg_us),\n    `Runqueue Max (µs)` = MAX(rigsignal.ebpf.runqueue.latency_max_us),\n    `CCX Cross Max` = MAX(rigsignal.ebpf.migration.ccx_cross_count),\n    `BIO Avg (µs)` = AVG(rigsignal.ebpf.bio.latency_avg_us),\n    `BIO Max (µs)` = MAX(rigsignal.ebpf.bio.latency_max_us),\n    `VFS Read Avg (µs)` = AVG(rigsignal.ebpf.vfs.read.latency_avg_us),\n    `VFS Write Avg (µs)` = AVG(rigsignal.ebpf.vfs.write.latency_avg_us)\n    BY `Session ID` = rigsignal.session.id\n| SORT `GPU Fence Avg (µs)` DESC"
+              },
               "visualization": {
-                "layerId": "layer_0",
-                "layerType": "data",
-                "density": "compact",
-                "sorting": {
-                  "columnId": "datatable_accessor_metric_0",
-                  "direction": "desc"
-                },
-                "showRowNumbers": true,
                 "columns": [
                   {
                     "columnId": "datatable_accessor_row_0",
                     "hidden": false,
-                    "isTransposed": false,
-                    "isMetric": false
+                    "isMetric": false,
+                    "isTransposed": false
                   },
                   {
+                    "colorMode": "badge",
                     "columnId": "datatable_accessor_metric_0",
                     "hidden": false,
-                    "colorMode": "badge",
-                    "isTransposed": false,
-                    "isMetric": true
+                    "isMetric": true,
+                    "isTransposed": false
                   },
                   {
                     "columnId": "datatable_accessor_metric_1",
                     "hidden": false,
-                    "isTransposed": false,
-                    "isMetric": true
+                    "isMetric": true,
+                    "isTransposed": false
                   },
                   {
                     "columnId": "datatable_accessor_metric_2",
                     "hidden": false,
-                    "isTransposed": false,
-                    "isMetric": true
+                    "isMetric": true,
+                    "isTransposed": false
                   },
                   {
                     "columnId": "datatable_accessor_metric_3",
                     "hidden": false,
-                    "isTransposed": false,
-                    "isMetric": true
+                    "isMetric": true,
+                    "isTransposed": false
                   },
                   {
                     "columnId": "datatable_accessor_metric_4",
                     "hidden": false,
-                    "isTransposed": false,
-                    "isMetric": true
+                    "isMetric": true,
+                    "isTransposed": false
                   },
                   {
                     "columnId": "datatable_accessor_metric_5",
                     "hidden": false,
-                    "isTransposed": false,
-                    "isMetric": true
+                    "isMetric": true,
+                    "isTransposed": false
                   },
                   {
                     "columnId": "datatable_accessor_metric_6",
                     "hidden": false,
-                    "isTransposed": false,
-                    "isMetric": true
+                    "isMetric": true,
+                    "isTransposed": false
                   },
                   {
                     "columnId": "datatable_accessor_metric_7",
                     "hidden": false,
-                    "isTransposed": false,
-                    "isMetric": true
+                    "isMetric": true,
+                    "isTransposed": false
                   },
                   {
                     "columnId": "datatable_accessor_metric_8",
                     "hidden": false,
-                    "isTransposed": false,
-                    "isMetric": true
+                    "isMetric": true,
+                    "isTransposed": false
                   },
                   {
                     "columnId": "datatable_accessor_metric_9",
                     "hidden": false,
-                    "isTransposed": false,
-                    "isMetric": true
+                    "isMetric": true,
+                    "isTransposed": false
                   },
                   {
                     "columnId": "datatable_accessor_metric_10",
                     "hidden": false,
-                    "isTransposed": false,
-                    "isMetric": true
+                    "isMetric": true,
+                    "isTransposed": false
                   }
-                ]
-              },
+                ],
+                "density": "compact",
+                "layerId": "layer_0",
+                "layerType": "data",
+                "showRowNumbers": true,
+                "sorting": {
+                  "columnId": "datatable_accessor_metric_0",
+                  "direction": "desc"
+                }
+              }
+            },
+            "title": "",
+            "version": 2,
+            "visualizationType": "lnsDatatable"
+          },
+          "enhancements": {},
+          "type": "vis"
+        },
+        "gridData": {
+          "h": 14,
+          "i": "bf541a53-854b-4796-83ef-d5fe00e4c707",
+          "sectionId": "f6c29527-352d-4ab3-9bca-4bce5f351851",
+          "w": 48,
+          "x": 0,
+          "y": 0
+        },
+        "panelIndex": "bf541a53-854b-4796-83ef-d5fe00e4c707",
+        "title": "Engine Profile per Session — Latency & Migration Metrics (sorted by GPU Fence Avg DESC)",
+        "type": "vis",
+        "version": "8.9.0"
+      },
+      {
+        "embeddableConfig": {
+          "attributes": {
+            "references": [],
+            "state": {
               "adHocDataViews": {
-                "metrics-rigsignal.ebpf-default-@timestamp": {
-                  "id": "metrics-rigsignal.ebpf-default-@timestamp",
-                  "title": "metrics-rigsignal.ebpf-default",
-                  "name": "metrics-rigsignal.ebpf-default",
-                  "timeFieldName": "@timestamp",
-                  "sourceFilters": [],
-                  "fieldFormats": {},
-                  "runtimeFieldMap": {},
-                  "fieldAttrs": {},
-                  "allowNoIndex": false,
+                "metrics-rigsignal.ebpf_thread-default-138650fe34a270b0218c637f963686574b772a489e9813333c6017cbe70a0443": {
                   "allowHidden": false,
+                  "allowNoIndex": false,
+                  "fieldAttrs": {},
+                  "fieldFormats": {},
+                  "id": "metrics-rigsignal.ebpf_thread-default-138650fe34a270b0218c637f963686574b772a489e9813333c6017cbe70a0443",
+                  "name": "metrics-rigsignal.ebpf_thread*",
+                  "runtimeFieldMap": {},
+                  "sourceFilters": [],
+                  "title": "metrics-rigsignal.ebpf_thread*",
                   "type": "esql"
                 }
               },
-              "query": {
-                "esql": "FROM metrics-rigsignal.ebpf-default\n| WHERE @timestamp >= ?_tstart AND @timestamp < ?_tend\n| STATS\n    `GPU Fence Avg (µs)` = AVG(rigsignal.ebpf.gpu_fence.latency_avg_us),\n    `GPU Fence Max (µs)` = MAX(rigsignal.ebpf.gpu_fence.latency_max_us),\n    `GPU Sched Avg (µs)` = AVG(rigsignal.ebpf.gpu_sched.latency_avg_us),\n    `GPU Sched Max (µs)` = MAX(rigsignal.ebpf.gpu_sched.latency_max_us),\n    `Runqueue Avg (µs)` = AVG(rigsignal.ebpf.runqueue.latency_avg_us),\n    `Runqueue Max (µs)` = MAX(rigsignal.ebpf.runqueue.latency_max_us),\n    `CCX Cross Max` = MAX(rigsignal.ebpf.migration.ccx_cross_count),\n    `BIO Avg (µs)` = AVG(rigsignal.ebpf.bio.latency_avg_us),\n    `BIO Max (µs)` = MAX(rigsignal.ebpf.bio.latency_max_us),\n    `VFS Read Avg (µs)` = AVG(rigsignal.ebpf.vfs.read.latency_avg_us),\n    `VFS Write Avg (µs)` = AVG(rigsignal.ebpf.vfs.write.latency_avg_us)\n    BY `Session ID` = rigsignal.session.id\n| SORT `GPU Fence Avg (µs)` DESC"
+              "datasourceStates": {
+                "textBased": {
+                  "layers": {
+                    "layer_0": {
+                      "columns": [
+                        {
+                          "columnId": "datatable_accessor_row_0",
+                          "customLabel": true,
+                          "fieldName": "Thread",
+                          "label": "Thread",
+                          "meta": {
+                            "type": "string"
+                          }
+                        },
+                        {
+                          "columnId": "datatable_accessor_metric_0",
+                          "customLabel": true,
+                          "fieldName": "Max Runqueue Latency (µs)",
+                          "inMetricDimension": true,
+                          "label": "Max Runqueue Latency (µs)",
+                          "meta": {
+                            "type": "number"
+                          }
+                        }
+                      ],
+                      "ignoreGlobalFilters": false,
+                      "index": "metrics-rigsignal.ebpf_thread-default-138650fe34a270b0218c637f963686574b772a489e9813333c6017cbe70a0443",
+                      "query": {
+                        "esql": "FROM metrics-rigsignal.ebpf_thread* | WHERE @timestamp >= ?_tstart AND @timestamp < ?_tend| STATS `Max Runqueue Latency (µs)` = MAX(rigsignal.ebpf_thread.runqueue_max_us) BY `Thread` = rigsignal.ebpf_thread.comm | SORT `Max Runqueue Latency (µs)` DESC | LIMIT 20"
+                      }
+                    }
+                  }
+                }
               },
-              "filters": []
-            }
-          }
+              "filters": [],
+              "internalReferences": [
+                {
+                  "id": "metrics-rigsignal.ebpf_thread-default-138650fe34a270b0218c637f963686574b772a489e9813333c6017cbe70a0443",
+                  "name": "indexpattern-datasource-layer-layer_0",
+                  "type": "index-pattern"
+                }
+              ],
+              "query": {
+                "esql": "FROM metrics-rigsignal.ebpf_thread* | WHERE @timestamp >= ?_tstart AND @timestamp < ?_tend| STATS `Max Runqueue Latency (µs)` = MAX(rigsignal.ebpf_thread.runqueue_max_us) BY `Thread` = rigsignal.ebpf_thread.comm | SORT `Max Runqueue Latency (µs)` DESC | LIMIT 20"
+              },
+              "visualization": {
+                "columns": [
+                  {
+                    "columnId": "datatable_accessor_row_0",
+                    "hidden": false,
+                    "isMetric": false,
+                    "isTransposed": false,
+                    "oneClickFilter": true
+                  },
+                  {
+                    "alignment": "right",
+                    "columnId": "datatable_accessor_metric_0",
+                    "hidden": false,
+                    "isMetric": true,
+                    "isTransposed": false
+                  }
+                ],
+                "density": "compact",
+                "layerId": "layer_0",
+                "layerType": "data",
+                "showRowNumbers": true
+              }
+            },
+            "title": "",
+            "version": 2,
+            "visualizationType": "lnsDatatable"
+          },
+          "enhancements": {},
+          "type": "vis"
         },
-        "panelIndex": "bf541a53-854b-4796-83ef-d5fe00e4c707",
         "gridData": {
+          "h": 10,
+          "i": "2b32858e-72df-4ea8-88a5-607e5c589493",
+          "sectionId": "f929b0b1-56e0-42cf-a121-ba7a67edb9ee",
+          "w": 24,
           "x": 0,
-          "y": 0,
-          "w": 48,
-          "h": 14,
-          "i": "bf541a53-854b-4796-83ef-d5fe00e4c707",
-          "sectionId": "f6c29527-352d-4ab3-9bca-4bce5f351851"
-        }
+          "y": 0
+        },
+        "panelIndex": "2b32858e-72df-4ea8-88a5-607e5c589493",
+        "title": "Top Threads by Runqueue Latency",
+        "type": "vis",
+        "version": "8.9.0"
+      },
+      {
+        "embeddableConfig": {
+          "attributes": {
+            "references": [],
+            "state": {
+              "adHocDataViews": {
+                "metrics-rigsignal.ebpf_thread-default-@timestamp": {
+                  "allowHidden": false,
+                  "allowNoIndex": false,
+                  "fieldAttrs": {},
+                  "fieldFormats": {},
+                  "id": "metrics-rigsignal.ebpf_thread-default-@timestamp",
+                  "name": "metrics-rigsignal.ebpf_thread*",
+                  "runtimeFieldMap": {},
+                  "sourceFilters": [],
+                  "timeFieldName": "@timestamp",
+                  "title": "metrics-rigsignal.ebpf_thread*",
+                  "type": "esql"
+                }
+              },
+              "datasourceStates": {
+                "textBased": {
+                  "layers": {
+                    "layer_0": {
+                      "columns": [
+                        {
+                          "columnId": "heatmap_value_accessor_value",
+                          "customLabel": true,
+                          "fieldName": "Max Avg Runqueue Latency (µs)",
+                          "label": "Max Avg Runqueue Latency (µs)",
+                          "meta": {
+                            "type": "number"
+                          },
+                          "params": {
+                            "format": {
+                              "id": "number",
+                              "params": {
+                                "compact": false,
+                                "decimals": 2
+                              }
+                            }
+                          }
+                        },
+                        {
+                          "columnId": "heatmap_value_accessor_x",
+                          "customLabel": true,
+                          "fieldName": "bucket",
+                          "label": "Time",
+                          "meta": {
+                            "type": "date"
+                          }
+                        },
+                        {
+                          "columnId": "heatmap_value_accessor_y",
+                          "customLabel": true,
+                          "fieldName": "Thread",
+                          "label": "Thread",
+                          "meta": {
+                            "type": "string"
+                          }
+                        }
+                      ],
+                      "ignoreGlobalFilters": false,
+                      "index": "metrics-rigsignal.ebpf_thread-default-@timestamp",
+                      "query": {
+                        "esql": "FROM metrics-rigsignal.ebpf_thread* | WHERE @timestamp >= ?_tstart AND @timestamp < ?_tend | STATS `Max Avg Runqueue Latency (µs)` = MAX(rigsignal.ebpf_thread.runqueue_avg_us) BY bucket = BUCKET(@timestamp, 50, ?_tstart, ?_tend), `Thread` = rigsignal.ebpf_thread.comm | SORT bucket ASC"
+                      },
+                      "timeField": "@timestamp"
+                    }
+                  }
+                }
+              },
+              "filters": [],
+              "internalReferences": [
+                {
+                  "id": "metrics-rigsignal.ebpf_thread-default-@timestamp",
+                  "name": "indexpattern-datasource-layer-layer_0",
+                  "type": "index-pattern"
+                }
+              ],
+              "query": {
+                "esql": "FROM metrics-rigsignal.ebpf_thread* | WHERE @timestamp >= ?_tstart AND @timestamp < ?_tend | STATS `Max Avg Runqueue Latency (µs)` = MAX(rigsignal.ebpf_thread.runqueue_avg_us) BY bucket = BUCKET(@timestamp, 50, ?_tstart, ?_tend), `Thread` = rigsignal.ebpf_thread.comm | SORT bucket ASC"
+              },
+              "visualization": {
+                "gridConfig": {
+                  "isCellLabelVisible": false,
+                  "isXAxisLabelVisible": true,
+                  "isXAxisTitleVisible": false,
+                  "isYAxisLabelVisible": true,
+                  "isYAxisTitleVisible": false,
+                  "type": "heatmap_grid"
+                },
+                "layerId": "layer_0",
+                "layerType": "data",
+                "legend": {
+                  "isVisible": true,
+                  "position": "right",
+                  "shouldTruncate": false,
+                  "type": "heatmap_legend"
+                },
+                "shape": "heatmap",
+                "valueAccessor": "heatmap_value_accessor_value",
+                "xAccessor": "heatmap_value_accessor_x",
+                "yAccessor": "heatmap_value_accessor_y"
+              }
+            },
+            "title": "",
+            "version": 2,
+            "visualizationType": "lnsHeatmap"
+          },
+          "enhancements": {},
+          "type": "vis"
+        },
+        "gridData": {
+          "h": 10,
+          "i": "3f9eafa1-686e-4bd4-92cf-5945b37117e0",
+          "sectionId": "f929b0b1-56e0-42cf-a121-ba7a67edb9ee",
+          "w": 24,
+          "x": 24,
+          "y": 0
+        },
+        "panelIndex": "3f9eafa1-686e-4bd4-92cf-5945b37117e0",
+        "title": "Per-Thread Runqueue Latency Heatmap",
+        "type": "vis",
+        "version": "8.9.0"
+      },
+      {
+        "embeddableConfig": {
+          "attributes": {
+            "references": [],
+            "state": {
+              "adHocDataViews": {
+                "metrics-rigsignal.ebpf_thread-default-@timestamp": {
+                  "allowHidden": false,
+                  "allowNoIndex": false,
+                  "fieldAttrs": {},
+                  "fieldFormats": {},
+                  "id": "metrics-rigsignal.ebpf_thread-default-@timestamp",
+                  "name": "metrics-rigsignal.ebpf_thread*",
+                  "runtimeFieldMap": {},
+                  "sourceFilters": [],
+                  "timeFieldName": "@timestamp",
+                  "title": "metrics-rigsignal.ebpf_thread*",
+                  "type": "esql"
+                }
+              },
+              "datasourceStates": {
+                "textBased": {
+                  "layers": {
+                    "line_0": {
+                      "columns": [
+                        {
+                          "columnId": "line_x",
+                          "fieldName": "bucket",
+                          "meta": {
+                            "type": "date"
+                          }
+                        },
+                        {
+                          "columnId": "line_y_0",
+                          "customLabel": true,
+                          "fieldName": "Switch Count",
+                          "label": "Switch Count",
+                          "meta": {
+                            "type": "number"
+                          }
+                        },
+                        {
+                          "columnId": "line_breakdown",
+                          "fieldName": "Thread",
+                          "meta": {
+                            "type": "string"
+                          }
+                        }
+                      ],
+                      "ignoreGlobalFilters": false,
+                      "index": "metrics-rigsignal.ebpf_thread-default-@timestamp",
+                      "query": {
+                        "esql": "FROM metrics-rigsignal.ebpf_thread* | WHERE @timestamp >= ?_tstart AND @timestamp < ?_tend | STATS `Switch Count` = MAX(rigsignal.ebpf_thread.switch_count) BY bucket = BUCKET(@timestamp, 50, ?_tstart, ?_tend), `Thread` = rigsignal.ebpf_thread.comm | SORT bucket ASC"
+                      },
+                      "timeField": "@timestamp"
+                    }
+                  }
+                }
+              },
+              "filters": [],
+              "internalReferences": [
+                {
+                  "id": "metrics-rigsignal.ebpf_thread-default-@timestamp",
+                  "name": "indexpattern-datasource-layer-line_0",
+                  "type": "index-pattern"
+                }
+              ],
+              "query": {
+                "esql": "FROM metrics-rigsignal.ebpf_thread* | WHERE @timestamp >= ?_tstart AND @timestamp < ?_tend | STATS `Switch Count` = MAX(rigsignal.ebpf_thread.switch_count) BY bucket = BUCKET(@timestamp, 50, ?_tstart, ?_tend), `Thread` = rigsignal.ebpf_thread.comm | SORT bucket ASC"
+              },
+              "visualization": {
+                "axisTitlesVisibilitySettings": {
+                  "x": false,
+                  "yLeft": false,
+                  "yRight": true
+                },
+                "curveType": "LINEAR",
+                "gridlinesVisibilitySettings": {
+                  "x": true,
+                  "yLeft": true,
+                  "yRight": true
+                },
+                "hideEndzones": true,
+                "labelsOrientation": {
+                  "x": 0,
+                  "yLeft": 0,
+                  "yRight": 0
+                },
+                "layers": [
+                  {
+                    "accessors": [
+                      "line_y_0"
+                    ],
+                    "colorMapping": {
+                      "assignments": [],
+                      "colorMode": {
+                        "type": "categorical"
+                      },
+                      "paletteId": "default",
+                      "specialAssignments": [
+                        {
+                          "color": {
+                            "type": "loop"
+                          },
+                          "rules": [
+                            {
+                              "type": "other"
+                            }
+                          ],
+                          "touched": false
+                        }
+                      ]
+                    },
+                    "layerId": "line_0",
+                    "layerType": "data",
+                    "seriesType": "line",
+                    "splitAccessors": [
+                      "line_breakdown"
+                    ],
+                    "xAccessor": "line_x",
+                    "yConfig": [
+                      {
+                        "axisMode": "left",
+                        "forAccessor": "line_y_0"
+                      }
+                    ]
+                  }
+                ],
+                "legend": {
+                  "isVisible": true,
+                  "maxLines": 1,
+                  "position": "bottom",
+                  "showSingleSeries": true
+                },
+                "minBarHeight": 1,
+                "pointVisibility": "auto",
+                "preferredSeriesType": "line",
+                "showCurrentTimeMarker": false,
+                "tickLabelsVisibilitySettings": {
+                  "x": true,
+                  "yLeft": true,
+                  "yRight": true
+                },
+                "valueLabels": "hide",
+                "xExtent": {
+                  "mode": "dataBounds",
+                  "niceValues": false
+                },
+                "yLeftExtent": {
+                  "mode": "full",
+                  "niceValues": true
+                },
+                "yLeftScale": "linear"
+              }
+            },
+            "title": "",
+            "visualizationType": "lnsXY"
+          },
+          "enhancements": {},
+          "type": "vis"
+        },
+        "gridData": {
+          "h": 10,
+          "i": "efded87c-cbb2-400b-a010-c7683deaa549",
+          "sectionId": "f929b0b1-56e0-42cf-a121-ba7a67edb9ee",
+          "w": 24,
+          "x": 0,
+          "y": 10
+        },
+        "panelIndex": "efded87c-cbb2-400b-a010-c7683deaa549",
+        "title": "Thread Context Switches Over Time",
+        "type": "vis",
+        "version": "8.9.0"
+      },
+      {
+        "embeddableConfig": {
+          "attributes": {
+            "references": [],
+            "state": {
+              "adHocDataViews": {
+                "metrics-rigsignal.ebpf_thread-default-@timestamp": {
+                  "allowHidden": false,
+                  "allowNoIndex": false,
+                  "fieldAttrs": {},
+                  "fieldFormats": {},
+                  "id": "metrics-rigsignal.ebpf_thread-default-@timestamp",
+                  "name": "metrics-rigsignal.ebpf_thread*",
+                  "runtimeFieldMap": {},
+                  "sourceFilters": [],
+                  "timeFieldName": "@timestamp",
+                  "title": "metrics-rigsignal.ebpf_thread*",
+                  "type": "esql"
+                }
+              },
+              "datasourceStates": {
+                "textBased": {
+                  "layers": {
+                    "bar_0": {
+                      "columns": [
+                        {
+                          "columnId": "bar_x",
+                          "fieldName": "bucket",
+                          "meta": {
+                            "type": "date"
+                          }
+                        },
+                        {
+                          "columnId": "bar_y_0",
+                          "customLabel": true,
+                          "fieldName": "Migration Count",
+                          "label": "Migration Count",
+                          "meta": {
+                            "type": "number"
+                          }
+                        },
+                        {
+                          "columnId": "bar_breakdown",
+                          "fieldName": "Thread",
+                          "meta": {
+                            "type": "string"
+                          }
+                        }
+                      ],
+                      "ignoreGlobalFilters": false,
+                      "index": "metrics-rigsignal.ebpf_thread-default-@timestamp",
+                      "query": {
+                        "esql": "FROM metrics-rigsignal.ebpf_thread* | WHERE @timestamp >= ?_tstart AND @timestamp < ?_tend | STATS `Migration Count` = MAX(rigsignal.ebpf_thread.migration_count) BY bucket = BUCKET(@timestamp, 50, ?_tstart, ?_tend), `Thread` = rigsignal.ebpf_thread.comm | SORT bucket ASC"
+                      },
+                      "timeField": "@timestamp"
+                    }
+                  }
+                }
+              },
+              "filters": [],
+              "internalReferences": [
+                {
+                  "id": "metrics-rigsignal.ebpf_thread-default-@timestamp",
+                  "name": "indexpattern-datasource-layer-bar_0",
+                  "type": "index-pattern"
+                }
+              ],
+              "query": {
+                "esql": "FROM metrics-rigsignal.ebpf_thread* | WHERE @timestamp >= ?_tstart AND @timestamp < ?_tend | STATS `Migration Count` = MAX(rigsignal.ebpf_thread.migration_count) BY bucket = BUCKET(@timestamp, 50, ?_tstart, ?_tend), `Thread` = rigsignal.ebpf_thread.comm | SORT bucket ASC"
+              },
+              "visualization": {
+                "axisTitlesVisibilitySettings": {
+                  "x": false,
+                  "yLeft": false,
+                  "yRight": true
+                },
+                "curveType": "LINEAR",
+                "gridlinesVisibilitySettings": {
+                  "x": true,
+                  "yLeft": true,
+                  "yRight": true
+                },
+                "hideEndzones": true,
+                "labelsOrientation": {
+                  "x": 0,
+                  "yLeft": 0,
+                  "yRight": 0
+                },
+                "layers": [
+                  {
+                    "accessors": [
+                      "bar_y_0"
+                    ],
+                    "colorMapping": {
+                      "assignments": [],
+                      "colorMode": {
+                        "type": "categorical"
+                      },
+                      "paletteId": "default",
+                      "specialAssignments": [
+                        {
+                          "color": {
+                            "type": "loop"
+                          },
+                          "rules": [
+                            {
+                              "type": "other"
+                            }
+                          ],
+                          "touched": false
+                        }
+                      ]
+                    },
+                    "layerId": "bar_0",
+                    "layerType": "data",
+                    "seriesType": "bar",
+                    "splitAccessors": [
+                      "bar_breakdown"
+                    ],
+                    "xAccessor": "bar_x",
+                    "yConfig": [
+                      {
+                        "axisMode": "left",
+                        "forAccessor": "bar_y_0"
+                      }
+                    ]
+                  }
+                ],
+                "legend": {
+                  "isVisible": true,
+                  "maxLines": 1,
+                  "position": "bottom",
+                  "showSingleSeries": true
+                },
+                "minBarHeight": 1,
+                "pointVisibility": "auto",
+                "preferredSeriesType": "bar",
+                "showCurrentTimeMarker": false,
+                "tickLabelsVisibilitySettings": {
+                  "x": true,
+                  "yLeft": true,
+                  "yRight": true
+                },
+                "valueLabels": "hide",
+                "xExtent": {
+                  "mode": "dataBounds",
+                  "niceValues": false
+                },
+                "yLeftExtent": {
+                  "mode": "full",
+                  "niceValues": true
+                },
+                "yLeftScale": "linear"
+              }
+            },
+            "title": "",
+            "visualizationType": "lnsXY"
+          },
+          "enhancements": {},
+          "type": "vis"
+        },
+        "gridData": {
+          "h": 10,
+          "i": "5f676512-c8a9-43c2-8578-6f1da41158d5",
+          "sectionId": "f929b0b1-56e0-42cf-a121-ba7a67edb9ee",
+          "w": 24,
+          "x": 24,
+          "y": 10
+        },
+        "panelIndex": "5f676512-c8a9-43c2-8578-6f1da41158d5",
+        "title": "CPU Migrations Per Thread",
+        "type": "vis",
+        "version": "8.9.0"
+      },
+      {
+        "embeddableConfig": {
+          "attributes": {
+            "references": [],
+            "state": {
+              "adHocDataViews": {
+                "metrics-rigsignal.ebpf_thread-default-@timestamp": {
+                  "allowHidden": false,
+                  "allowNoIndex": false,
+                  "fieldAttrs": {},
+                  "fieldFormats": {},
+                  "id": "metrics-rigsignal.ebpf_thread-default-@timestamp",
+                  "name": "metrics-rigsignal.ebpf_thread*",
+                  "runtimeFieldMap": {},
+                  "sourceFilters": [],
+                  "timeFieldName": "@timestamp",
+                  "title": "metrics-rigsignal.ebpf_thread*",
+                  "type": "esql"
+                }
+              },
+              "datasourceStates": {
+                "textBased": {
+                  "layers": {
+                    "line_0": {
+                      "columns": [
+                        {
+                          "columnId": "line_x",
+                          "fieldName": "bucket",
+                          "meta": {
+                            "type": "date"
+                          }
+                        },
+                        {
+                          "columnId": "line_y_0",
+                          "customLabel": true,
+                          "fieldName": "Runqueue Avg (µs)",
+                          "label": "Runqueue Avg (µs)",
+                          "meta": {
+                            "type": "number"
+                          }
+                        },
+                        {
+                          "columnId": "line_y_1",
+                          "customLabel": true,
+                          "fieldName": "Runqueue Max (µs)",
+                          "label": "Runqueue Max (µs)",
+                          "meta": {
+                            "type": "number"
+                          }
+                        }
+                      ],
+                      "ignoreGlobalFilters": false,
+                      "index": "metrics-rigsignal.ebpf_thread-default-@timestamp",
+                      "query": {
+                        "esql": "FROM metrics-rigsignal.ebpf_thread* | WHERE @timestamp >= ?_tstart AND @timestamp < ?_tend | STATS `Runqueue Avg (µs)` = AVG(rigsignal.ebpf_thread.runqueue_avg_us), `Runqueue Max (µs)` = MAX(rigsignal.ebpf_thread.runqueue_max_us) BY bucket = BUCKET(@timestamp, 50, ?_tstart, ?_tend) | SORT bucket ASC"
+                      },
+                      "timeField": "@timestamp"
+                    }
+                  }
+                }
+              },
+              "filters": [],
+              "internalReferences": [
+                {
+                  "id": "metrics-rigsignal.ebpf_thread-default-@timestamp",
+                  "name": "indexpattern-datasource-layer-line_0",
+                  "type": "index-pattern"
+                }
+              ],
+              "query": {
+                "esql": "FROM metrics-rigsignal.ebpf_thread* | WHERE @timestamp >= ?_tstart AND @timestamp < ?_tend | STATS `Runqueue Avg (µs)` = AVG(rigsignal.ebpf_thread.runqueue_avg_us), `Runqueue Max (µs)` = MAX(rigsignal.ebpf_thread.runqueue_max_us) BY bucket = BUCKET(@timestamp, 50, ?_tstart, ?_tend) | SORT bucket ASC"
+              },
+              "visualization": {
+                "axisTitlesVisibilitySettings": {
+                  "x": false,
+                  "yLeft": false,
+                  "yRight": true
+                },
+                "curveType": "LINEAR",
+                "gridlinesVisibilitySettings": {
+                  "x": true,
+                  "yLeft": true,
+                  "yRight": true
+                },
+                "hideEndzones": true,
+                "labelsOrientation": {
+                  "x": 0,
+                  "yLeft": 0,
+                  "yRight": 0
+                },
+                "layers": [
+                  {
+                    "accessors": [
+                      "line_y_0",
+                      "line_y_1"
+                    ],
+                    "layerId": "line_0",
+                    "layerType": "data",
+                    "seriesType": "line",
+                    "xAccessor": "line_x",
+                    "yConfig": [
+                      {
+                        "axisMode": "left",
+                        "forAccessor": "line_y_0"
+                      },
+                      {
+                        "axisMode": "left",
+                        "forAccessor": "line_y_1"
+                      }
+                    ]
+                  }
+                ],
+                "legend": {
+                  "isVisible": true,
+                  "maxLines": 1,
+                  "position": "bottom",
+                  "showSingleSeries": true
+                },
+                "minBarHeight": 1,
+                "pointVisibility": "auto",
+                "preferredSeriesType": "line",
+                "showCurrentTimeMarker": false,
+                "tickLabelsVisibilitySettings": {
+                  "x": true,
+                  "yLeft": true,
+                  "yRight": true
+                },
+                "valueLabels": "hide",
+                "xExtent": {
+                  "mode": "dataBounds",
+                  "niceValues": false
+                },
+                "yLeftExtent": {
+                  "mode": "full",
+                  "niceValues": true
+                },
+                "yLeftScale": "linear"
+              }
+            },
+            "title": "",
+            "visualizationType": "lnsXY"
+          },
+          "enhancements": {},
+          "type": "vis"
+        },
+        "gridData": {
+          "h": 10,
+          "i": "87d96ec5-0e43-4b9f-b983-979cb0d6ef2a",
+          "sectionId": "f929b0b1-56e0-42cf-a121-ba7a67edb9ee",
+          "w": 24,
+          "x": 0,
+          "y": 20
+        },
+        "panelIndex": "87d96ec5-0e43-4b9f-b983-979cb0d6ef2a",
+        "title": "Runqueue Latency Avg vs Max",
+        "type": "vis",
+        "version": "8.9.0"
+      },
+      {
+        "embeddableConfig": {
+          "attributes": {
+            "references": [],
+            "state": {
+              "adHocDataViews": {
+                "metrics-rigsignal.ebpf_thread-default-f0f87a3ead7fb3e5878310a439c8d1fba0f10580ae8243e15b6a491fd7bae9a0": {
+                  "allowHidden": false,
+                  "allowNoIndex": false,
+                  "fieldAttrs": {},
+                  "fieldFormats": {},
+                  "id": "metrics-rigsignal.ebpf_thread-default-f0f87a3ead7fb3e5878310a439c8d1fba0f10580ae8243e15b6a491fd7bae9a0",
+                  "name": "metrics-rigsignal.ebpf_thread*",
+                  "runtimeFieldMap": {},
+                  "sourceFilters": [],
+                  "title": "metrics-rigsignal.ebpf_thread*",
+                  "type": "esql"
+                }
+              },
+              "datasourceStates": {
+                "textBased": {
+                  "layers": {
+                    "layer_0": {
+                      "columns": [
+                        {
+                          "columnId": "datatable_accessor_row_0",
+                          "customLabel": true,
+                          "fieldName": "Thread",
+                          "label": "Thread",
+                          "meta": {
+                            "type": "string"
+                          }
+                        },
+                        {
+                          "columnId": "datatable_accessor_metric_0",
+                          "customLabel": true,
+                          "fieldName": "Switch Count",
+                          "inMetricDimension": true,
+                          "label": "Switch Count",
+                          "meta": {
+                            "type": "number"
+                          }
+                        },
+                        {
+                          "columnId": "datatable_accessor_metric_1",
+                          "customLabel": true,
+                          "fieldName": "Migration Count",
+                          "inMetricDimension": true,
+                          "label": "Migration Count",
+                          "meta": {
+                            "type": "number"
+                          }
+                        },
+                        {
+                          "columnId": "datatable_accessor_metric_2",
+                          "customLabel": true,
+                          "fieldName": "Runqueue Max (µs)",
+                          "inMetricDimension": true,
+                          "label": "Runqueue Max (µs)",
+                          "meta": {
+                            "type": "number"
+                          }
+                        },
+                        {
+                          "columnId": "datatable_accessor_metric_3",
+                          "customLabel": true,
+                          "fieldName": "Runqueue Avg (µs)",
+                          "inMetricDimension": true,
+                          "label": "Runqueue Avg (µs)",
+                          "meta": {
+                            "type": "number"
+                          }
+                        }
+                      ],
+                      "ignoreGlobalFilters": false,
+                      "index": "metrics-rigsignal.ebpf_thread-default-f0f87a3ead7fb3e5878310a439c8d1fba0f10580ae8243e15b6a491fd7bae9a0",
+                      "query": {
+                        "esql": "FROM metrics-rigsignal.ebpf_thread* | WHERE @timestamp >= ?_tstart AND @timestamp < ?_tend| STATS `Switch Count` = MAX(rigsignal.ebpf_thread.switch_count), `Migration Count` = MAX(rigsignal.ebpf_thread.migration_count), `Runqueue Max (µs)` = MAX(rigsignal.ebpf_thread.runqueue_max_us), `Runqueue Avg (µs)` = AVG(rigsignal.ebpf_thread.runqueue_avg_us) BY `Thread` = rigsignal.ebpf_thread.comm | SORT `Runqueue Max (µs)` DESC | LIMIT 25"
+                      }
+                    }
+                  }
+                }
+              },
+              "filters": [],
+              "internalReferences": [
+                {
+                  "id": "metrics-rigsignal.ebpf_thread-default-f0f87a3ead7fb3e5878310a439c8d1fba0f10580ae8243e15b6a491fd7bae9a0",
+                  "name": "indexpattern-datasource-layer-layer_0",
+                  "type": "index-pattern"
+                }
+              ],
+              "query": {
+                "esql": "FROM metrics-rigsignal.ebpf_thread* | WHERE @timestamp >= ?_tstart AND @timestamp < ?_tend| STATS `Switch Count` = MAX(rigsignal.ebpf_thread.switch_count), `Migration Count` = MAX(rigsignal.ebpf_thread.migration_count), `Runqueue Max (µs)` = MAX(rigsignal.ebpf_thread.runqueue_max_us), `Runqueue Avg (µs)` = AVG(rigsignal.ebpf_thread.runqueue_avg_us) BY `Thread` = rigsignal.ebpf_thread.comm | SORT `Runqueue Max (µs)` DESC | LIMIT 25"
+              },
+              "visualization": {
+                "columns": [
+                  {
+                    "columnId": "datatable_accessor_row_0",
+                    "hidden": false,
+                    "isMetric": false,
+                    "isTransposed": false,
+                    "oneClickFilter": true
+                  },
+                  {
+                    "alignment": "right",
+                    "columnId": "datatable_accessor_metric_0",
+                    "hidden": false,
+                    "isMetric": true,
+                    "isTransposed": false
+                  },
+                  {
+                    "alignment": "right",
+                    "columnId": "datatable_accessor_metric_1",
+                    "hidden": false,
+                    "isMetric": true,
+                    "isTransposed": false
+                  },
+                  {
+                    "alignment": "right",
+                    "columnId": "datatable_accessor_metric_2",
+                    "hidden": false,
+                    "isMetric": true,
+                    "isTransposed": false
+                  },
+                  {
+                    "alignment": "right",
+                    "columnId": "datatable_accessor_metric_3",
+                    "hidden": false,
+                    "isMetric": true,
+                    "isTransposed": false
+                  }
+                ],
+                "density": "compact",
+                "layerId": "layer_0",
+                "layerType": "data",
+                "showRowNumbers": true
+              }
+            },
+            "title": "",
+            "version": 2,
+            "visualizationType": "lnsDatatable"
+          },
+          "enhancements": {},
+          "type": "vis"
+        },
+        "gridData": {
+          "h": 10,
+          "i": "85e21114-6b9c-4713-9c61-e0f2059178f2",
+          "sectionId": "f929b0b1-56e0-42cf-a121-ba7a67edb9ee",
+          "w": 24,
+          "x": 24,
+          "y": 20
+        },
+        "panelIndex": "85e21114-6b9c-4713-9c61-e0f2059178f2",
+        "title": "Thread Scheduler Summary",
+        "type": "vis",
+        "version": "8.9.0"
       }
     ],
     "sections": [
@@ -1680,7 +2566,7 @@
         "collapsed": false,
         "gridData": {
           "i": "b2f7c771-25b5-47b9-aa04-9c0d4dbcc538",
-          "y": 5
+          "y": 7
         },
         "title": "KPI Overview"
       },
@@ -1688,7 +2574,7 @@
         "collapsed": false,
         "gridData": {
           "i": "a3677173-5ae3-4e36-bcad-760667c607d4",
-          "y": 6
+          "y": 8
         },
         "title": "GPU Pipeline"
       },
@@ -1696,7 +2582,7 @@
         "collapsed": false,
         "gridData": {
           "i": "73f0bf57-c36b-48d7-93ee-fab08aba3601",
-          "y": 7
+          "y": 9
         },
         "title": "CPU Scheduler"
       },
@@ -1704,7 +2590,7 @@
         "collapsed": false,
         "gridData": {
           "i": "49b968ea-1033-4596-bf23-dde622b57fdb",
-          "y": 8
+          "y": 10
         },
         "title": "Block I/O & VFS"
       },
@@ -1712,7 +2598,7 @@
         "collapsed": false,
         "gridData": {
           "i": "b1f4dee9-ac14-4bdf-8f2d-413c0307bfe1",
-          "y": 9
+          "y": 11
         },
         "title": "IRQ & Unavailable Signals"
       },
@@ -1720,9 +2606,17 @@
         "collapsed": false,
         "gridData": {
           "i": "f6c29527-352d-4ab3-9bca-4bce5f351851",
-          "y": 10
+          "y": 12
         },
         "title": "Engine Profile per Session"
+      },
+      {
+        "collapsed": false,
+        "gridData": {
+          "i": "f929b0b1-56e0-42cf-a121-ba7a67edb9ee",
+          "y": 13
+        },
+        "title": "Per-thread Scheduler (from System Health)"
       }
     ],
     "timeFrom": "now-24h",
@@ -1730,23 +2624,25 @@
     "timeTo": "now",
     "title": "RigSignal: Engine & Diagnostics"
   },
+  "coreMigrationVersion": "8.8.0",
   "id": "rigsignal-engine",
   "references": [
     {
       "id": "metrics-*",
-      "name": "controlGroup_115f5128-23ab-c7ed-9b23-5aee87bb20a3:optionsListDataView",
+      "name": "controlGroup_3dbfe6aa-b96e-4d43-943e-b3c3ea39cf3c:optionsListDataView",
       "type": "index-pattern"
     },
     {
-      "id": "metrics-*",
-      "name": "controlGroup_b9153a8d-d6fa-59d1-aa9f-f995eac87a76:optionsListDataView",
-      "type": "index-pattern"
+      "id": "rigsignal-game-perf",
+      "name": "fa4bdd20-f8e9-5d9c-bc05-55e7bfeb28b3:link_c88770f9-daa4-5ed0-acba-e75476a1c427_dashboard",
+      "type": "dashboard"
     },
     {
-      "id": "metrics-*",
-      "name": "controlGroup_e30ff8b3-07c2-8264-583d-a43236e1aa8d:optionsListDataView",
-      "type": "index-pattern"
+      "id": "rigsignal-system-health",
+      "name": "fa4bdd20-f8e9-5d9c-bc05-55e7bfeb28b3:link_bef4c3ee-e7d0-5856-9168-9a0e22e41ca7_dashboard",
+      "type": "dashboard"
     }
   ],
-  "type": "dashboard"
+  "type": "dashboard",
+  "typeMigrationVersion": "10.3.0"
 }
