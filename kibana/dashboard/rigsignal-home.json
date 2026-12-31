@@ -1,376 +1,457 @@
 {
   "attributes": {
     "controlGroupInput": {
-      "chainingSystem": "HIERARCHICAL",
-      "controlStyle": "oneLine",
-      "ignoreParentSettingsJSON": "{\"ignoreFilters\":false,\"ignoreQuery\":false,\"ignoreTimerange\":false,\"ignoreValidations\":false}",
       "panelsJSON": "{\"00121f4c-1111-5fd3-43bc-e26729498607\":{\"explicitInput\":{\"enhancements\":{},\"fieldName\":\"rigsignal.game.name\",\"id\":\"00121f4c-1111-5fd3-43bc-e26729498607\",\"title\":\"Game\"},\"grow\":true,\"order\":0,\"type\":\"optionsListControl\",\"width\":\"medium\"},\"a26589d3-7794-0c5f-2beb-a0f5411a4da6\":{\"explicitInput\":{\"enhancements\":{},\"fieldName\":\"rigsignal.hardware.gpu.driver_version\",\"id\":\"a26589d3-7794-0c5f-2beb-a0f5411a4da6\",\"title\":\"GPU Driver\"},\"grow\":true,\"order\":1,\"type\":\"optionsListControl\",\"width\":\"medium\"},\"ddad0906-20b5-c417-c03d-70cfd498c6dc\":{\"explicitInput\":{\"enhancements\":{},\"fieldName\":\"host.os.kernel\",\"id\":\"ddad0906-20b5-c417-c03d-70cfd498c6dc\",\"title\":\"OS Kernel\"},\"grow\":true,\"order\":2,\"type\":\"optionsListControl\",\"width\":\"medium\"}}"
     },
     "description": "Gaming session history at a glance — session health, game breakdown, FPS trends, and hardware capture status.",
     "kibanaSavedObjectMeta": {
-      "searchSourceJSON": {}
+      "searchSourceJSON": {
+        "filter": [],
+        "query": {
+          "language": "kuery",
+          "query": ""
+        }
+      }
     },
     "optionsJSON": {
-      "hidePanelTitles": false,
-      "hidePanelBorders": false,
-      "useMargins": true,
       "autoApplyFilters": true,
+      "hidePanelBorders": false,
+      "hidePanelTitles": false,
       "syncColors": false,
       "syncCursor": true,
-      "syncTooltips": false
+      "syncTooltips": false,
+      "useMargins": true
     },
     "panelsJSON": [
       {
-        "type": "markdown",
         "embeddableConfig": {
-          "content": "## RigSignal Overview\nYour gaming session history at a glance. Use this dashboard to check recent session health, compare which games you've played most, and confirm your hardware is being captured correctly. From here, drill into **[Game Performance](/app/dashboards#/view/rigsignal-game-perf)** for per-title FPS analysis, **[System Health](/app/dashboards#/view/rigsignal-system-health)** for thermal and hardware detail, **[Engine & Diagnostics](/app/dashboards#/view/rigsignal-engine)** for eBPF scheduler investigation, or **[Software Stack](/app/dashboards#/view/rigsignal-software)** for driver/Proton/network context.",
+          "content": "## RigSignal Overview\nYour gaming session history at a glance. Use this dashboard to check recent session health, compare which games you've played most, and confirm your hardware is being captured correctly. From here, drill into **Game Performance** for per-title FPS analysis, **System Health** for thermal and hardware detail, **Engine & Diagnostics** for eBPF scheduler investigation, or **Software Stack** for driver/Proton/network context.",
+          "enhancements": {},
           "settings": {
             "open_links_in_new_tab": true
           }
         },
-        "panelIndex": "9dd868ea-2d9e-49f5-bb98-137364150cff",
         "gridData": {
-          "x": 0,
-          "y": 0,
-          "w": 48,
           "h": 6,
-          "i": "9dd868ea-2d9e-49f5-bb98-137364150cff"
-        }
+          "i": "9dd868ea-2d9e-49f5-bb98-137364150cff",
+          "w": 48,
+          "x": 0,
+          "y": 0
+        },
+        "panelIndex": "9dd868ea-2d9e-49f5-bb98-137364150cff",
+        "type": "markdown"
       },
       {
-        "type": "vis",
+        "embeddableConfig": {
+          "layout": "horizontal",
+          "links": [
+            {
+              "type": "dashboardLink",
+              "label": "Game Performance",
+              "destinationRefName": "link_d689bbc2-2469-550b-953d-0d8510156249_dashboard",
+              "options": {
+                "open_in_new_tab": false,
+                "use_filters": false,
+                "use_time_range": true
+              }
+            },
+            {
+              "type": "dashboardLink",
+              "label": "System Health",
+              "destinationRefName": "link_aab87966-e1de-5a5f-8dc5-0d5fffcef1ab_dashboard",
+              "options": {
+                "open_in_new_tab": false,
+                "use_filters": false,
+                "use_time_range": true
+              }
+            },
+            {
+              "type": "dashboardLink",
+              "label": "Engine & Diagnostics",
+              "destinationRefName": "link_bd2910c8-343c-593a-8308-6ac4e78ccea5_dashboard",
+              "options": {
+                "open_in_new_tab": false,
+                "use_filters": false,
+                "use_time_range": true
+              }
+            },
+            {
+              "type": "dashboardLink",
+              "label": "Software Stack",
+              "destinationRefName": "link_f0bcc117-f62d-5747-a3d0-7243be48c9a3_dashboard",
+              "options": {
+                "open_in_new_tab": false,
+                "use_filters": false,
+                "use_time_range": true
+              }
+            }
+          ]
+        },
+        "gridData": {
+          "h": 2,
+          "i": "bc986af0-5f32-5bc8-8732-9090282fc18e",
+          "w": 48,
+          "x": 0,
+          "y": 6
+        },
+        "panelIndex": "bc986af0-5f32-5bc8-8732-9090282fc18e",
+        "type": "links"
+      },
+      {
         "embeddableConfig": {
           "attributes": {
-            "visualizationType": "lnsMetric",
-            "title": "",
             "references": [],
             "state": {
+              "adHocDataViews": {
+                "metrics-rigsignal.*-68dc70276687bdfcb8eba01e6ca3d8fc7aeaacf225a0ce81ef0be38ccca42acc": {
+                  "allowHidden": false,
+                  "allowNoIndex": false,
+                  "fieldAttrs": {},
+                  "fieldFormats": {},
+                  "id": "metrics-rigsignal.*-68dc70276687bdfcb8eba01e6ca3d8fc7aeaacf225a0ce81ef0be38ccca42acc",
+                  "name": "metrics-rigsignal.*",
+                  "runtimeFieldMap": {},
+                  "sourceFilters": [],
+                  "title": "metrics-rigsignal.*",
+                  "type": "esql"
+                }
+              },
               "datasourceStates": {
                 "textBased": {
                   "layers": {
                     "layer_0": {
-                      "index": "metrics-rigsignal.*-68dc70276687bdfcb8eba01e6ca3d8fc7aeaacf225a0ce81ef0be38ccca42acc",
-                      "query": {
-                        "esql": "FROM metrics-rigsignal.* | STATS `Sessions Played` = COUNT_DISTINCT(rigsignal.session.id)"
-                      },
                       "columns": [
                         {
                           "columnId": "metric_accessor_metric",
+                          "customLabel": true,
                           "fieldName": "Sessions Played",
                           "label": "Sessions Played",
-                          "customLabel": true,
                           "meta": {
                             "type": "number"
                           }
                         }
                       ],
-                      "ignoreGlobalFilters": false
+                      "ignoreGlobalFilters": false,
+                      "index": "metrics-rigsignal.*-68dc70276687bdfcb8eba01e6ca3d8fc7aeaacf225a0ce81ef0be38ccca42acc",
+                      "query": {
+                        "esql": "FROM metrics-rigsignal.* | WHERE rigsignal.game.name IS NOT NULL OR data_stream.dataset == \"rigsignal.frame\" OR rigsignal.summary.avg_fps IS NOT NULL | STATS `Sessions Played` = COUNT_DISTINCT(rigsignal.session.id)"
+                      }
                     }
                   }
                 }
               },
+              "filters": [],
               "internalReferences": [
                 {
-                  "type": "index-pattern",
                   "id": "metrics-rigsignal.*-68dc70276687bdfcb8eba01e6ca3d8fc7aeaacf225a0ce81ef0be38ccca42acc",
-                  "name": "indexpattern-datasource-layer-layer_0"
+                  "name": "indexpattern-datasource-layer-layer_0",
+                  "type": "index-pattern"
                 }
               ],
+              "query": {
+                "esql": "FROM metrics-rigsignal.* | WHERE rigsignal.game.name IS NOT NULL OR data_stream.dataset == \"rigsignal.frame\" OR rigsignal.summary.avg_fps IS NOT NULL | STATS `Sessions Played` = COUNT_DISTINCT(rigsignal.session.id)"
+              },
               "visualization": {
                 "layerId": "layer_0",
                 "layerType": "data",
                 "metricAccessor": "metric_accessor_metric",
                 "showBar": false
-              },
+              }
+            },
+            "title": "",
+            "visualizationType": "lnsMetric"
+          },
+          "description": "Sessions with a recognised game or with FPS figures. Runs of the agent without either are not counted.",
+          "enhancements": {},
+          "type": "vis"
+        },
+        "gridData": {
+          "h": 5,
+          "i": "0d78832a-0c00-4343-8058-21a887c13dfc",
+          "w": 12,
+          "x": 0,
+          "y": 8
+        },
+        "panelIndex": "0d78832a-0c00-4343-8058-21a887c13dfc",
+        "type": "vis",
+        "version": "8.9.0"
+      },
+      {
+        "embeddableConfig": {
+          "attributes": {
+            "references": [],
+            "state": {
               "adHocDataViews": {
-                "metrics-rigsignal.*-68dc70276687bdfcb8eba01e6ca3d8fc7aeaacf225a0ce81ef0be38ccca42acc": {
-                  "id": "metrics-rigsignal.*-68dc70276687bdfcb8eba01e6ca3d8fc7aeaacf225a0ce81ef0be38ccca42acc",
-                  "title": "metrics-rigsignal.*",
-                  "name": "metrics-rigsignal.*",
-                  "sourceFilters": [],
-                  "fieldFormats": {},
-                  "runtimeFieldMap": {},
-                  "fieldAttrs": {},
-                  "allowNoIndex": false,
+                "metrics-rigsignal.*-68db8690055fedc6e1097495149bcb48d2bd01fd7d5e8fe398f9051b3abad43f": {
                   "allowHidden": false,
+                  "allowNoIndex": false,
+                  "fieldAttrs": {},
+                  "fieldFormats": {},
+                  "id": "metrics-rigsignal.*-68db8690055fedc6e1097495149bcb48d2bd01fd7d5e8fe398f9051b3abad43f",
+                  "name": "metrics-rigsignal.*",
+                  "runtimeFieldMap": {},
+                  "sourceFilters": [],
+                  "title": "metrics-rigsignal.*",
                   "type": "esql"
                 }
               },
-              "query": {
-                "esql": "FROM metrics-rigsignal.* | STATS `Sessions Played` = COUNT_DISTINCT(rigsignal.session.id)"
-              },
-              "filters": []
-            }
-          }
-        },
-        "panelIndex": "0d78832a-0c00-4343-8058-21a887c13dfc",
-        "gridData": {
-          "x": 0,
-          "y": 6,
-          "w": 12,
-          "h": 5,
-          "i": "0d78832a-0c00-4343-8058-21a887c13dfc"
-        }
-      },
-      {
-        "type": "vis",
-        "embeddableConfig": {
-          "attributes": {
-            "visualizationType": "lnsMetric",
-            "title": "",
-            "references": [],
-            "state": {
               "datasourceStates": {
                 "textBased": {
                   "layers": {
                     "layer_0": {
+                      "columns": [
+                        {
+                          "columnId": "metric_accessor_metric",
+                          "customLabel": true,
+                          "fieldName": "Games Played",
+                          "label": "Games Played",
+                          "meta": {
+                            "type": "number"
+                          }
+                        }
+                      ],
+                      "ignoreGlobalFilters": false,
                       "index": "metrics-rigsignal.*-68db8690055fedc6e1097495149bcb48d2bd01fd7d5e8fe398f9051b3abad43f",
                       "query": {
                         "esql": "FROM metrics-rigsignal.* | STATS `Games Played` = COUNT_DISTINCT(rigsignal.game.name)"
-                      },
-                      "columns": [
-                        {
-                          "columnId": "metric_accessor_metric",
-                          "fieldName": "Games Played",
-                          "label": "Games Played",
-                          "customLabel": true,
-                          "meta": {
-                            "type": "number"
-                          }
-                        }
-                      ],
-                      "ignoreGlobalFilters": false
+                      }
                     }
                   }
                 }
               },
+              "filters": [],
               "internalReferences": [
                 {
-                  "type": "index-pattern",
                   "id": "metrics-rigsignal.*-68db8690055fedc6e1097495149bcb48d2bd01fd7d5e8fe398f9051b3abad43f",
-                  "name": "indexpattern-datasource-layer-layer_0"
+                  "name": "indexpattern-datasource-layer-layer_0",
+                  "type": "index-pattern"
                 }
               ],
-              "visualization": {
-                "layerId": "layer_0",
-                "layerType": "data",
-                "metricAccessor": "metric_accessor_metric",
-                "showBar": false
-              },
-              "adHocDataViews": {
-                "metrics-rigsignal.*-68db8690055fedc6e1097495149bcb48d2bd01fd7d5e8fe398f9051b3abad43f": {
-                  "id": "metrics-rigsignal.*-68db8690055fedc6e1097495149bcb48d2bd01fd7d5e8fe398f9051b3abad43f",
-                  "title": "metrics-rigsignal.*",
-                  "name": "metrics-rigsignal.*",
-                  "sourceFilters": [],
-                  "fieldFormats": {},
-                  "runtimeFieldMap": {},
-                  "fieldAttrs": {},
-                  "allowNoIndex": false,
-                  "allowHidden": false,
-                  "type": "esql"
-                }
-              },
               "query": {
                 "esql": "FROM metrics-rigsignal.* | STATS `Games Played` = COUNT_DISTINCT(rigsignal.game.name)"
               },
-              "filters": []
-            }
-          }
+              "visualization": {
+                "layerId": "layer_0",
+                "layerType": "data",
+                "metricAccessor": "metric_accessor_metric",
+                "showBar": false
+              }
+            },
+            "title": "",
+            "visualizationType": "lnsMetric"
+          },
+          "enhancements": {},
+          "type": "vis"
+        },
+        "gridData": {
+          "h": 5,
+          "i": "469a5b54-15ff-4e60-afa2-f531099fbf9b",
+          "w": 12,
+          "x": 12,
+          "y": 8
         },
         "panelIndex": "469a5b54-15ff-4e60-afa2-f531099fbf9b",
-        "gridData": {
-          "x": 12,
-          "y": 6,
-          "w": 12,
-          "h": 5,
-          "i": "469a5b54-15ff-4e60-afa2-f531099fbf9b"
-        }
+        "type": "vis",
+        "version": "8.9.0"
       },
       {
-        "type": "vis",
         "embeddableConfig": {
           "attributes": {
-            "visualizationType": "lnsMetric",
-            "title": "",
             "references": [],
             "state": {
-              "datasourceStates": {
-                "textBased": {
-                  "layers": {
-                    "layer_0": {
-                      "index": "metrics-rigsignal.*-9a2980e29b374e03d0fc4fe88b9aba43e2e75616eb8980b45ccc93866d93d466",
-                      "query": {
-                        "esql": "FROM metrics-rigsignal.* | WHERE rigsignal.summary.duration_s IS NOT NULL | STATS total_s = SUM(rigsignal.summary.duration_s) | EVAL `Total Hours Played` = ROUND(total_s / 3600.0, 1) | KEEP `Total Hours Played`"
-                      },
-                      "columns": [
-                        {
-                          "columnId": "metric_accessor_metric",
-                          "fieldName": "Total Hours Played",
-                          "label": "Total Hours Played",
-                          "customLabel": true,
-                          "params": {
-                            "format": {
-                              "id": "number",
-                              "params": {
-                                "decimals": 1,
-                                "compact": false
-                              }
-                            }
-                          },
-                          "meta": {
-                            "type": "number"
-                          }
-                        }
-                      ],
-                      "ignoreGlobalFilters": false
-                    }
-                  }
-                }
-              },
-              "internalReferences": [
-                {
-                  "type": "index-pattern",
-                  "id": "metrics-rigsignal.*-9a2980e29b374e03d0fc4fe88b9aba43e2e75616eb8980b45ccc93866d93d466",
-                  "name": "indexpattern-datasource-layer-layer_0"
-                }
-              ],
-              "visualization": {
-                "layerId": "layer_0",
-                "layerType": "data",
-                "metricAccessor": "metric_accessor_metric",
-                "showBar": false
-              },
               "adHocDataViews": {
                 "metrics-rigsignal.*-9a2980e29b374e03d0fc4fe88b9aba43e2e75616eb8980b45ccc93866d93d466": {
-                  "id": "metrics-rigsignal.*-9a2980e29b374e03d0fc4fe88b9aba43e2e75616eb8980b45ccc93866d93d466",
-                  "title": "metrics-rigsignal.*",
-                  "name": "metrics-rigsignal.*",
-                  "sourceFilters": [],
-                  "fieldFormats": {},
-                  "runtimeFieldMap": {},
-                  "fieldAttrs": {},
-                  "allowNoIndex": false,
                   "allowHidden": false,
+                  "allowNoIndex": false,
+                  "fieldAttrs": {},
+                  "fieldFormats": {},
+                  "id": "metrics-rigsignal.*-9a2980e29b374e03d0fc4fe88b9aba43e2e75616eb8980b45ccc93866d93d466",
+                  "name": "metrics-rigsignal.*",
+                  "runtimeFieldMap": {},
+                  "sourceFilters": [],
+                  "title": "metrics-rigsignal.*",
                   "type": "esql"
                 }
               },
-              "query": {
-                "esql": "FROM metrics-rigsignal.* | WHERE rigsignal.summary.duration_s IS NOT NULL | STATS total_s = SUM(rigsignal.summary.duration_s) | EVAL `Total Hours Played` = ROUND(total_s / 3600.0, 1) | KEEP `Total Hours Played`"
-              },
-              "filters": []
-            }
-          }
-        },
-        "panelIndex": "b569d527-c29b-4fed-bad1-1ef286affd28",
-        "gridData": {
-          "x": 24,
-          "y": 6,
-          "w": 12,
-          "h": 5,
-          "i": "b569d527-c29b-4fed-bad1-1ef286affd28"
-        }
-      },
-      {
-        "type": "vis",
-        "embeddableConfig": {
-          "attributes": {
-            "visualizationType": "lnsMetric",
-            "title": "",
-            "references": [],
-            "state": {
               "datasourceStates": {
                 "textBased": {
                   "layers": {
                     "layer_0": {
-                      "index": "metrics-rigsignal.*-8b70a08ed180aa339fd0e5747133a8cc0567fca85c2f66369b5ff3433ef18b3e",
-                      "query": {
-                        "esql": "FROM metrics-rigsignal.* | WHERE rigsignal.fps.avg_1s IS NOT NULL | STATS `Overall Avg FPS` = ROUND(AVG(rigsignal.fps.avg_1s), 1)"
-                      },
                       "columns": [
                         {
                           "columnId": "metric_accessor_metric",
-                          "fieldName": "Overall Avg FPS",
-                          "label": "Overall Avg FPS",
                           "customLabel": true,
+                          "fieldName": "Hours recorded",
+                          "label": "Hours recorded",
+                          "meta": {
+                            "type": "number"
+                          },
                           "params": {
                             "format": {
                               "id": "number",
                               "params": {
-                                "decimals": 1,
-                                "compact": false
+                                "compact": false,
+                                "decimals": 1
                               }
                             }
-                          },
-                          "meta": {
-                            "type": "number"
                           }
                         }
                       ],
-                      "ignoreGlobalFilters": false
+                      "ignoreGlobalFilters": false,
+                      "index": "metrics-rigsignal.*-9a2980e29b374e03d0fc4fe88b9aba43e2e75616eb8980b45ccc93866d93d466",
+                      "query": {
+                        "esql": "FROM metrics-rigsignal.* | WHERE rigsignal.summary.duration_s IS NOT NULL | STATS total_s = SUM(rigsignal.summary.duration_s) | EVAL `Hours recorded` = ROUND(total_s / 3600.0, 1) | KEEP `Hours recorded`"
+                      }
                     }
                   }
                 }
               },
+              "filters": [],
               "internalReferences": [
                 {
-                  "type": "index-pattern",
-                  "id": "metrics-rigsignal.*-8b70a08ed180aa339fd0e5747133a8cc0567fca85c2f66369b5ff3433ef18b3e",
-                  "name": "indexpattern-datasource-layer-layer_0"
+                  "id": "metrics-rigsignal.*-9a2980e29b374e03d0fc4fe88b9aba43e2e75616eb8980b45ccc93866d93d466",
+                  "name": "indexpattern-datasource-layer-layer_0",
+                  "type": "index-pattern"
                 }
               ],
+              "query": {
+                "esql": "FROM metrics-rigsignal.* | WHERE rigsignal.summary.duration_s IS NOT NULL | STATS total_s = SUM(rigsignal.summary.duration_s) | EVAL `Hours recorded` = ROUND(total_s / 3600.0, 1) | KEEP `Hours recorded`"
+              },
               "visualization": {
                 "layerId": "layer_0",
                 "layerType": "data",
                 "metricAccessor": "metric_accessor_metric",
                 "showBar": false
-              },
+              }
+            },
+            "title": "",
+            "visualizationType": "lnsMetric"
+          },
+          "description": "The sessions' lengths added up, runs without a game too. Through agent 0.4.0 the time before a game counts as well. So it can be more than was played.",
+          "enhancements": {},
+          "type": "vis"
+        },
+        "gridData": {
+          "h": 5,
+          "i": "b569d527-c29b-4fed-bad1-1ef286affd28",
+          "w": 12,
+          "x": 24,
+          "y": 8
+        },
+        "panelIndex": "b569d527-c29b-4fed-bad1-1ef286affd28",
+        "type": "vis",
+        "version": "8.9.0"
+      },
+      {
+        "embeddableConfig": {
+          "attributes": {
+            "references": [],
+            "state": {
               "adHocDataViews": {
                 "metrics-rigsignal.*-8b70a08ed180aa339fd0e5747133a8cc0567fca85c2f66369b5ff3433ef18b3e": {
-                  "id": "metrics-rigsignal.*-8b70a08ed180aa339fd0e5747133a8cc0567fca85c2f66369b5ff3433ef18b3e",
-                  "title": "metrics-rigsignal.*",
-                  "name": "metrics-rigsignal.*",
-                  "sourceFilters": [],
-                  "fieldFormats": {},
-                  "runtimeFieldMap": {},
-                  "fieldAttrs": {},
-                  "allowNoIndex": false,
                   "allowHidden": false,
+                  "allowNoIndex": false,
+                  "fieldAttrs": {},
+                  "fieldFormats": {},
+                  "id": "metrics-rigsignal.*-8b70a08ed180aa339fd0e5747133a8cc0567fca85c2f66369b5ff3433ef18b3e",
+                  "name": "metrics-rigsignal.*",
+                  "runtimeFieldMap": {},
+                  "sourceFilters": [],
+                  "title": "metrics-rigsignal.*",
                   "type": "esql"
                 }
               },
-              "query": {
-                "esql": "FROM metrics-rigsignal.* | WHERE rigsignal.fps.avg_1s IS NOT NULL | STATS `Overall Avg FPS` = ROUND(AVG(rigsignal.fps.avg_1s), 1)"
+              "datasourceStates": {
+                "textBased": {
+                  "layers": {
+                    "layer_0": {
+                      "columns": [
+                        {
+                          "columnId": "metric_accessor_metric",
+                          "customLabel": true,
+                          "fieldName": "Avg FPS",
+                          "label": "Avg FPS",
+                          "meta": {
+                            "type": "number"
+                          },
+                          "params": {
+                            "format": {
+                              "id": "number",
+                              "params": {
+                                "compact": false,
+                                "decimals": 1
+                              }
+                            }
+                          }
+                        }
+                      ],
+                      "ignoreGlobalFilters": false,
+                      "index": "metrics-rigsignal.*-8b70a08ed180aa339fd0e5747133a8cc0567fca85c2f66369b5ff3433ef18b3e",
+                      "query": {
+                        "esql": "FROM metrics-rigsignal.* | WHERE rigsignal.fps.avg_1s IS NOT NULL | STATS `Avg FPS` = ROUND(AVG(rigsignal.fps.avg_1s), 1)"
+                      }
+                    }
+                  }
+                }
               },
-              "filters": []
-            }
-          }
+              "filters": [],
+              "internalReferences": [
+                {
+                  "id": "metrics-rigsignal.*-8b70a08ed180aa339fd0e5747133a8cc0567fca85c2f66369b5ff3433ef18b3e",
+                  "name": "indexpattern-datasource-layer-layer_0",
+                  "type": "index-pattern"
+                }
+              ],
+              "query": {
+                "esql": "FROM metrics-rigsignal.* | WHERE rigsignal.fps.avg_1s IS NOT NULL | STATS `Avg FPS` = ROUND(AVG(rigsignal.fps.avg_1s), 1)"
+              },
+              "visualization": {
+                "layerId": "layer_0",
+                "layerType": "data",
+                "metricAccessor": "metric_accessor_metric",
+                "showBar": false
+              }
+            },
+            "title": "",
+            "visualizationType": "lnsMetric"
+          },
+          "enhancements": {},
+          "type": "vis"
+        },
+        "gridData": {
+          "h": 5,
+          "i": "f7120537-fc9c-432a-ac7c-5e29faaee09d",
+          "w": 12,
+          "x": 36,
+          "y": 8
         },
         "panelIndex": "f7120537-fc9c-432a-ac7c-5e29faaee09d",
-        "gridData": {
-          "x": 36,
-          "y": 6,
-          "w": 12,
-          "h": 5,
-          "i": "f7120537-fc9c-432a-ac7c-5e29faaee09d"
-        }
+        "type": "vis",
+        "version": "8.9.0"
       },
       {
-        "type": "vis",
         "embeddableConfig": {
-          "title": "Average FPS over Time by Session (5-minute buckets)",
           "attributes": {
-            "visualizationType": "lnsXY",
-            "title": "",
+            "references": [],
             "state": {
+              "adHocDataViews": {
+                "metrics-rigsignal.*-25ce9c8d8fbf1146031ac061801b21d2f23c72b4e273956ef738ce64230e5b0b": {
+                  "allowHidden": false,
+                  "allowNoIndex": false,
+                  "fieldAttrs": {},
+                  "fieldFormats": {},
+                  "id": "metrics-rigsignal.*-25ce9c8d8fbf1146031ac061801b21d2f23c72b4e273956ef738ce64230e5b0b",
+                  "name": "metrics-rigsignal.*",
+                  "runtimeFieldMap": {},
+                  "sourceFilters": [],
+                  "title": "metrics-rigsignal.*",
+                  "type": "esql"
+                }
+              },
               "datasourceStates": {
                 "textBased": {
                   "layers": {
                     "line_0": {
-                      "index": "metrics-rigsignal.*-25ce9c8d8fbf1146031ac061801b21d2f23c72b4e273956ef738ce64230e5b0b",
-                      "query": {
-                        "esql": "FROM metrics-rigsignal.* | WHERE rigsignal.fps.avg_1s IS NOT NULL | STATS `Avg FPS` = AVG(rigsignal.fps.avg_1s) BY bucket = BUCKET(@timestamp, 5 minutes), `Session` = rigsignal.session.id | SORT bucket ASC"
-                      },
                       "columns": [
                         {
                           "columnId": "line_x",
@@ -381,42 +462,44 @@
                         },
                         {
                           "columnId": "line_y_0",
+                          "customLabel": true,
                           "fieldName": "Avg FPS",
                           "label": "Avg FPS",
-                          "customLabel": true,
                           "meta": {
                             "type": "number"
                           }
                         },
                         {
                           "columnId": "line_breakdown",
+                          "customLabel": true,
                           "fieldName": "Session",
                           "label": "Session",
-                          "customLabel": true,
                           "meta": {
                             "type": "string"
                           }
                         }
                       ],
-                      "ignoreGlobalFilters": false
+                      "ignoreGlobalFilters": false,
+                      "index": "metrics-rigsignal.*-25ce9c8d8fbf1146031ac061801b21d2f23c72b4e273956ef738ce64230e5b0b",
+                      "query": {
+                        "esql": "FROM metrics-rigsignal.* | WHERE @timestamp >= ?_tstart AND @timestamp < ?_tend| WHERE rigsignal.fps.avg_1s IS NOT NULL | STATS `Avg FPS` = AVG(rigsignal.fps.avg_1s) BY bucket = BUCKET(@timestamp, 5 minutes), `Session` = rigsignal.session.id | SORT bucket ASC"
+                      }
                     }
                   }
                 }
               },
+              "filters": [],
               "internalReferences": [
                 {
-                  "type": "index-pattern",
                   "id": "metrics-rigsignal.*-25ce9c8d8fbf1146031ac061801b21d2f23c72b4e273956ef738ce64230e5b0b",
-                  "name": "indexpattern-datasource-layer-line_0"
+                  "name": "indexpattern-datasource-layer-line_0",
+                  "type": "index-pattern"
                 }
               ],
+              "query": {
+                "esql": "FROM metrics-rigsignal.* | WHERE @timestamp >= ?_tstart AND @timestamp < ?_tend| WHERE rigsignal.fps.avg_1s IS NOT NULL | STATS `Avg FPS` = AVG(rigsignal.fps.avg_1s) BY bucket = BUCKET(@timestamp, 5 minutes), `Session` = rigsignal.session.id | SORT bucket ASC"
+              },
               "visualization": {
-                "preferredSeriesType": "line",
-                "legend": {
-                  "isVisible": true,
-                  "showSingleSeries": true,
-                  "position": "right"
-                },
                 "axisTitlesVisibilitySettings": {
                   "x": false,
                   "yLeft": false,
@@ -424,119 +507,123 @@
                 },
                 "layers": [
                   {
-                    "layerId": "line_0",
                     "accessors": [
                       "line_y_0"
                     ],
+                    "layerId": "line_0",
                     "layerType": "data",
                     "seriesType": "line",
+                    "splitAccessors": [
+                      "line_breakdown"
+                    ],
                     "xAccessor": "line_x",
                     "yConfig": [
                       {
                         "axisMode": "left",
                         "forAccessor": "line_y_0"
                       }
-                    ],
-                    "splitAccessors": [
-                      "line_breakdown"
                     ]
                   }
-                ]
-              },
+                ],
+                "legend": {
+                  "isVisible": true,
+                  "position": "right",
+                  "showSingleSeries": true
+                },
+                "preferredSeriesType": "line"
+              }
+            },
+            "title": "",
+            "visualizationType": "lnsXY"
+          },
+          "enhancements": {},
+          "type": "vis"
+        },
+        "gridData": {
+          "h": 14,
+          "i": "887082a2-a90f-440f-ae0f-6f35794e6edb",
+          "w": 48,
+          "x": 0,
+          "y": 13
+        },
+        "panelIndex": "887082a2-a90f-440f-ae0f-6f35794e6edb",
+        "title": "Average FPS over Time by Session (5-minute buckets)",
+        "type": "vis",
+        "version": "8.9.0"
+      },
+      {
+        "embeddableConfig": {
+          "attributes": {
+            "references": [],
+            "state": {
               "adHocDataViews": {
-                "metrics-rigsignal.*-25ce9c8d8fbf1146031ac061801b21d2f23c72b4e273956ef738ce64230e5b0b": {
-                  "id": "metrics-rigsignal.*-25ce9c8d8fbf1146031ac061801b21d2f23c72b4e273956ef738ce64230e5b0b",
-                  "title": "metrics-rigsignal.*",
-                  "name": "metrics-rigsignal.*",
-                  "sourceFilters": [],
-                  "fieldFormats": {},
-                  "runtimeFieldMap": {},
-                  "fieldAttrs": {},
-                  "allowNoIndex": false,
+                "metrics-rigsignal.*-1de9da8b6158f6b7b001809aeba4ae4dfe2b7dc896246c1bfa319fb77419ec8e": {
                   "allowHidden": false,
+                  "allowNoIndex": false,
+                  "fieldAttrs": {},
+                  "fieldFormats": {},
+                  "id": "metrics-rigsignal.*-1de9da8b6158f6b7b001809aeba4ae4dfe2b7dc896246c1bfa319fb77419ec8e",
+                  "name": "metrics-rigsignal.*",
+                  "runtimeFieldMap": {},
+                  "sourceFilters": [],
+                  "title": "metrics-rigsignal.*",
                   "type": "esql"
                 }
               },
-              "query": {
-                "esql": "FROM metrics-rigsignal.* | WHERE rigsignal.fps.avg_1s IS NOT NULL | STATS `Avg FPS` = AVG(rigsignal.fps.avg_1s) BY bucket = BUCKET(@timestamp, 5 minutes), `Session` = rigsignal.session.id | SORT bucket ASC"
-              },
-              "filters": []
-            },
-            "references": []
-          }
-        },
-        "panelIndex": "887082a2-a90f-440f-ae0f-6f35794e6edb",
-        "gridData": {
-          "x": 0,
-          "y": 11,
-          "w": 48,
-          "h": 14,
-          "i": "887082a2-a90f-440f-ae0f-6f35794e6edb"
-        }
-      },
-      {
-        "type": "vis",
-        "embeddableConfig": {
-          "title": "Total Play Time by Game (Hours)",
-          "attributes": {
-            "visualizationType": "lnsXY",
-            "title": "",
-            "state": {
               "datasourceStates": {
                 "textBased": {
                   "layers": {
                     "bar_horizontal_0": {
+                      "columns": [
+                        {
+                          "columnId": "bar_horizontal_x",
+                          "customLabel": true,
+                          "fieldName": "Game",
+                          "label": "Game",
+                          "meta": {
+                            "type": "string"
+                          }
+                        },
+                        {
+                          "columnId": "bar_horizontal_y_0",
+                          "customLabel": true,
+                          "fieldName": "Hours Played",
+                          "label": "Hours Played",
+                          "meta": {
+                            "type": "number"
+                          },
+                          "params": {
+                            "format": {
+                              "id": "number",
+                              "params": {
+                                "compact": false,
+                                "decimals": 2
+                              }
+                            }
+                          }
+                        }
+                      ],
+                      "ignoreGlobalFilters": false,
                       "index": "metrics-rigsignal.*-1de9da8b6158f6b7b001809aeba4ae4dfe2b7dc896246c1bfa319fb77419ec8e",
                       "query": {
                         "esql": "FROM metrics-rigsignal.* | WHERE rigsignal.summary.duration_s IS NOT NULL AND rigsignal.game.name IS NOT NULL | STATS `Hours Played` = ROUND(SUM(rigsignal.summary.duration_s) / 3600.0, 2) BY `Game` = rigsignal.game.name | SORT `Hours Played` DESC | LIMIT 20"
-                      },
-                      "columns": [
-                        {
-                          "columnId": "bar_horizontal_x",
-                          "fieldName": "Game",
-                          "label": "Game",
-                          "customLabel": true,
-                          "meta": {
-                            "type": "string"
-                          }
-                        },
-                        {
-                          "columnId": "bar_horizontal_y_0",
-                          "fieldName": "Hours Played",
-                          "label": "Hours Played",
-                          "customLabel": true,
-                          "params": {
-                            "format": {
-                              "id": "number",
-                              "params": {
-                                "decimals": 2,
-                                "compact": false
-                              }
-                            }
-                          },
-                          "meta": {
-                            "type": "number"
-                          }
-                        }
-                      ],
-                      "ignoreGlobalFilters": false
+                      }
                     }
                   }
                 }
               },
+              "filters": [],
               "internalReferences": [
                 {
-                  "type": "index-pattern",
                   "id": "metrics-rigsignal.*-1de9da8b6158f6b7b001809aeba4ae4dfe2b7dc896246c1bfa319fb77419ec8e",
-                  "name": "indexpattern-datasource-layer-bar_horizontal_0"
+                  "name": "indexpattern-datasource-layer-bar_horizontal_0",
+                  "type": "index-pattern"
                 }
               ],
+              "query": {
+                "esql": "FROM metrics-rigsignal.* | WHERE rigsignal.summary.duration_s IS NOT NULL AND rigsignal.game.name IS NOT NULL | STATS `Hours Played` = ROUND(SUM(rigsignal.summary.duration_s) / 3600.0, 2) BY `Game` = rigsignal.game.name | SORT `Hours Played` DESC | LIMIT 20"
+              },
               "visualization": {
-                "preferredSeriesType": "bar_horizontal",
-                "legend": {
-                  "isVisible": false,
-                  "position": "bottom"
-                },
                 "axisTitlesVisibilitySettings": {
                   "x": false,
                   "yLeft": false,
@@ -544,10 +631,10 @@
                 },
                 "layers": [
                   {
-                    "layerId": "bar_horizontal_0",
                     "accessors": [
                       "bar_horizontal_y_0"
                     ],
+                    "layerId": "bar_horizontal_0",
                     "layerType": "data",
                     "seriesType": "bar_horizontal",
                     "xAccessor": "bar_horizontal_x",
@@ -558,102 +645,105 @@
                       }
                     ]
                   }
-                ]
-              },
+                ],
+                "legend": {
+                  "isVisible": false,
+                  "position": "bottom"
+                },
+                "preferredSeriesType": "bar_horizontal"
+              }
+            },
+            "title": "",
+            "visualizationType": "lnsXY"
+          },
+          "enhancements": {},
+          "type": "vis"
+        },
+        "gridData": {
+          "h": 12,
+          "i": "328f66fc-b238-4674-8f89-b606b03ea19f",
+          "w": 24,
+          "x": 0,
+          "y": 27
+        },
+        "panelIndex": "328f66fc-b238-4674-8f89-b606b03ea19f",
+        "title": "Total Play Time by Game (Hours)",
+        "type": "vis",
+        "version": "8.9.0"
+      },
+      {
+        "embeddableConfig": {
+          "attributes": {
+            "references": [],
+            "state": {
               "adHocDataViews": {
-                "metrics-rigsignal.*-1de9da8b6158f6b7b001809aeba4ae4dfe2b7dc896246c1bfa319fb77419ec8e": {
-                  "id": "metrics-rigsignal.*-1de9da8b6158f6b7b001809aeba4ae4dfe2b7dc896246c1bfa319fb77419ec8e",
-                  "title": "metrics-rigsignal.*",
-                  "name": "metrics-rigsignal.*",
-                  "sourceFilters": [],
-                  "fieldFormats": {},
-                  "runtimeFieldMap": {},
-                  "fieldAttrs": {},
-                  "allowNoIndex": false,
+                "metrics-rigsignal.*-da8b1efce1bb3473c98ecb4f305323d2c6f6e37758268509dfe2c4fc080e669c": {
                   "allowHidden": false,
+                  "allowNoIndex": false,
+                  "fieldAttrs": {},
+                  "fieldFormats": {},
+                  "id": "metrics-rigsignal.*-da8b1efce1bb3473c98ecb4f305323d2c6f6e37758268509dfe2c4fc080e669c",
+                  "name": "metrics-rigsignal.*",
+                  "runtimeFieldMap": {},
+                  "sourceFilters": [],
+                  "title": "metrics-rigsignal.*",
                   "type": "esql"
                 }
               },
-              "query": {
-                "esql": "FROM metrics-rigsignal.* | WHERE rigsignal.summary.duration_s IS NOT NULL AND rigsignal.game.name IS NOT NULL | STATS `Hours Played` = ROUND(SUM(rigsignal.summary.duration_s) / 3600.0, 2) BY `Game` = rigsignal.game.name | SORT `Hours Played` DESC | LIMIT 20"
-              },
-              "filters": []
-            },
-            "references": []
-          }
-        },
-        "panelIndex": "328f66fc-b238-4674-8f89-b606b03ea19f",
-        "gridData": {
-          "x": 0,
-          "y": 25,
-          "w": 24,
-          "h": 12,
-          "i": "328f66fc-b238-4674-8f89-b606b03ea19f"
-        }
-      },
-      {
-        "type": "vis",
-        "embeddableConfig": {
-          "title": "Average FPS by Game (Top 20, Descending)",
-          "attributes": {
-            "visualizationType": "lnsXY",
-            "title": "",
-            "state": {
               "datasourceStates": {
                 "textBased": {
                   "layers": {
                     "bar_horizontal_0": {
-                      "index": "metrics-rigsignal.*-da8b1efce1bb3473c98ecb4f305323d2c6f6e37758268509dfe2c4fc080e669c",
-                      "query": {
-                        "esql": "FROM metrics-rigsignal.* | WHERE rigsignal.fps.avg_1s IS NOT NULL AND rigsignal.game.name IS NOT NULL | STATS `Avg FPS` = ROUND(AVG(rigsignal.fps.avg_1s), 1) BY `Game` = rigsignal.game.name | SORT `Avg FPS` DESC | LIMIT 20"
-                      },
                       "columns": [
                         {
                           "columnId": "bar_horizontal_x",
+                          "customLabel": true,
                           "fieldName": "Game",
                           "label": "Game",
-                          "customLabel": true,
                           "meta": {
                             "type": "string"
                           }
                         },
                         {
                           "columnId": "bar_horizontal_y_0",
+                          "customLabel": true,
                           "fieldName": "Avg FPS",
                           "label": "Avg FPS",
-                          "customLabel": true,
+                          "meta": {
+                            "type": "number"
+                          },
                           "params": {
                             "format": {
                               "id": "number",
                               "params": {
-                                "decimals": 1,
-                                "compact": false
+                                "compact": false,
+                                "decimals": 1
                               }
                             }
-                          },
-                          "meta": {
-                            "type": "number"
                           }
                         }
                       ],
-                      "ignoreGlobalFilters": false
+                      "ignoreGlobalFilters": false,
+                      "index": "metrics-rigsignal.*-da8b1efce1bb3473c98ecb4f305323d2c6f6e37758268509dfe2c4fc080e669c",
+                      "query": {
+                        "esql": "FROM metrics-rigsignal.* | WHERE rigsignal.fps.avg_1s IS NOT NULL AND rigsignal.game.name IS NOT NULL | STATS `Avg FPS` = ROUND(AVG(rigsignal.fps.avg_1s), 1) BY `Game` = rigsignal.game.name | SORT `Avg FPS` DESC | LIMIT 20"
+                      }
                     }
                   }
                 }
               },
+              "filters": [],
               "internalReferences": [
                 {
-                  "type": "index-pattern",
                   "id": "metrics-rigsignal.*-da8b1efce1bb3473c98ecb4f305323d2c6f6e37758268509dfe2c4fc080e669c",
-                  "name": "indexpattern-datasource-layer-bar_horizontal_0"
+                  "name": "indexpattern-datasource-layer-bar_horizontal_0",
+                  "type": "index-pattern"
                 }
               ],
+              "query": {
+                "esql": "FROM metrics-rigsignal.* | WHERE rigsignal.fps.avg_1s IS NOT NULL AND rigsignal.game.name IS NOT NULL | STATS `Avg FPS` = ROUND(AVG(rigsignal.fps.avg_1s), 1) BY `Game` = rigsignal.game.name | SORT `Avg FPS` DESC | LIMIT 20"
+              },
               "visualization": {
-                "preferredSeriesType": "bar_horizontal",
-                "legend": {
-                  "isVisible": false,
-                  "position": "bottom"
-                },
                 "axisTitlesVisibilitySettings": {
                   "x": false,
                   "yLeft": false,
@@ -661,10 +751,10 @@
                 },
                 "layers": [
                   {
-                    "layerId": "bar_horizontal_0",
                     "accessors": [
                       "bar_horizontal_y_0"
                     ],
+                    "layerId": "bar_horizontal_0",
                     "layerType": "data",
                     "seriesType": "bar_horizontal",
                     "xAccessor": "bar_horizontal_x",
@@ -675,54 +765,55 @@
                       }
                     ]
                   }
-                ]
-              },
+                ],
+                "legend": {
+                  "isVisible": false,
+                  "position": "bottom"
+                },
+                "preferredSeriesType": "bar_horizontal"
+              }
+            },
+            "title": "",
+            "visualizationType": "lnsXY"
+          },
+          "enhancements": {},
+          "type": "vis"
+        },
+        "gridData": {
+          "h": 12,
+          "i": "f98dcd25-8dcc-4158-b757-5e3f7892f270",
+          "w": 24,
+          "x": 24,
+          "y": 27
+        },
+        "panelIndex": "f98dcd25-8dcc-4158-b757-5e3f7892f270",
+        "title": "Average FPS by Game (Top 20, Descending)",
+        "type": "vis",
+        "version": "8.9.0"
+      },
+      {
+        "embeddableConfig": {
+          "attributes": {
+            "references": [],
+            "state": {
               "adHocDataViews": {
-                "metrics-rigsignal.*-da8b1efce1bb3473c98ecb4f305323d2c6f6e37758268509dfe2c4fc080e669c": {
-                  "id": "metrics-rigsignal.*-da8b1efce1bb3473c98ecb4f305323d2c6f6e37758268509dfe2c4fc080e669c",
-                  "title": "metrics-rigsignal.*",
-                  "name": "metrics-rigsignal.*",
-                  "sourceFilters": [],
-                  "fieldFormats": {},
-                  "runtimeFieldMap": {},
-                  "fieldAttrs": {},
-                  "allowNoIndex": false,
+                "metrics-rigsignal.*-1eb1aabe82463cedaab311a6a8d3efd7a1bb03cf6d7258599660e2bc9168b99d": {
                   "allowHidden": false,
+                  "allowNoIndex": false,
+                  "fieldAttrs": {},
+                  "fieldFormats": {},
+                  "id": "metrics-rigsignal.*-1eb1aabe82463cedaab311a6a8d3efd7a1bb03cf6d7258599660e2bc9168b99d",
+                  "name": "metrics-rigsignal.*",
+                  "runtimeFieldMap": {},
+                  "sourceFilters": [],
+                  "title": "metrics-rigsignal.*",
                   "type": "esql"
                 }
               },
-              "query": {
-                "esql": "FROM metrics-rigsignal.* | WHERE rigsignal.fps.avg_1s IS NOT NULL AND rigsignal.game.name IS NOT NULL | STATS `Avg FPS` = ROUND(AVG(rigsignal.fps.avg_1s), 1) BY `Game` = rigsignal.game.name | SORT `Avg FPS` DESC | LIMIT 20"
-              },
-              "filters": []
-            },
-            "references": []
-          }
-        },
-        "panelIndex": "f98dcd25-8dcc-4158-b757-5e3f7892f270",
-        "gridData": {
-          "x": 24,
-          "y": 25,
-          "w": 24,
-          "h": 12,
-          "i": "f98dcd25-8dcc-4158-b757-5e3f7892f270"
-        }
-      },
-      {
-        "type": "vis",
-        "embeddableConfig": {
-          "attributes": {
-            "visualizationType": "lnsPie",
-            "title": "",
-            "state": {
               "datasourceStates": {
                 "textBased": {
                   "layers": {
                     "layer_0": {
-                      "index": "metrics-rigsignal.*-1eb1aabe82463cedaab311a6a8d3efd7a1bb03cf6d7258599660e2bc9168b99d",
-                      "query": {
-                        "esql": "FROM metrics-rigsignal.* | WHERE rigsignal.game.launcher IS NOT NULL | STATS `Sessions` = COUNT_DISTINCT(rigsignal.session.id) BY `Launcher` = rigsignal.game.launcher | SORT `Sessions` DESC"
-                      },
                       "columns": [
                         {
                           "columnId": "partition_value_accessor_metric_0",
@@ -739,469 +830,476 @@
                           }
                         }
                       ],
-                      "ignoreGlobalFilters": false
+                      "ignoreGlobalFilters": false,
+                      "index": "metrics-rigsignal.*-1eb1aabe82463cedaab311a6a8d3efd7a1bb03cf6d7258599660e2bc9168b99d",
+                      "query": {
+                        "esql": "FROM metrics-rigsignal.* | WHERE rigsignal.game.launcher IS NOT NULL | STATS `Sessions` = COUNT_DISTINCT(rigsignal.session.id) BY `Launcher` = rigsignal.game.launcher | SORT `Sessions` DESC"
+                      }
                     }
                   }
                 }
               },
+              "filters": [],
               "internalReferences": [
                 {
-                  "type": "index-pattern",
                   "id": "metrics-rigsignal.*-1eb1aabe82463cedaab311a6a8d3efd7a1bb03cf6d7258599660e2bc9168b99d",
-                  "name": "indexpattern-datasource-layer-layer_0"
+                  "name": "indexpattern-datasource-layer-layer_0",
+                  "type": "index-pattern"
                 }
               ],
-              "visualization": {
-                "shape": "pie",
-                "layers": [
-                  {
-                    "metrics": [
-                      "partition_value_accessor_metric_0"
-                    ],
-                    "primaryGroups": [
-                      "partition_value_accessor_group_by_0"
-                    ],
-                    "allowMultipleMetrics": false,
-                    "layerId": "layer_0",
-                    "layerType": "data",
-                    "numberDisplay": "percent",
-                    "legendDisplay": "show",
-                    "truncateLegend": false,
-                    "collapseFns": {},
-                    "categoryDisplay": "default"
-                  }
-                ]
-              },
-              "adHocDataViews": {
-                "metrics-rigsignal.*-1eb1aabe82463cedaab311a6a8d3efd7a1bb03cf6d7258599660e2bc9168b99d": {
-                  "id": "metrics-rigsignal.*-1eb1aabe82463cedaab311a6a8d3efd7a1bb03cf6d7258599660e2bc9168b99d",
-                  "title": "metrics-rigsignal.*",
-                  "name": "metrics-rigsignal.*",
-                  "sourceFilters": [],
-                  "fieldFormats": {},
-                  "runtimeFieldMap": {},
-                  "fieldAttrs": {},
-                  "allowNoIndex": false,
-                  "allowHidden": false,
-                  "type": "esql"
-                }
-              },
               "query": {
                 "esql": "FROM metrics-rigsignal.* | WHERE rigsignal.game.launcher IS NOT NULL | STATS `Sessions` = COUNT_DISTINCT(rigsignal.session.id) BY `Launcher` = rigsignal.game.launcher | SORT `Sessions` DESC"
               },
-              "filters": []
+              "visualization": {
+                "layers": [
+                  {
+                    "allowMultipleMetrics": false,
+                    "categoryDisplay": "default",
+                    "collapseFns": {},
+                    "layerId": "layer_0",
+                    "layerType": "data",
+                    "legendDisplay": "show",
+                    "metrics": [
+                      "partition_value_accessor_metric_0"
+                    ],
+                    "numberDisplay": "percent",
+                    "primaryGroups": [
+                      "partition_value_accessor_group_by_0"
+                    ],
+                    "truncateLegend": false
+                  }
+                ],
+                "shape": "pie"
+              }
             },
-            "references": []
-          }
+            "title": "",
+            "visualizationType": "lnsPie"
+          },
+          "enhancements": {},
+          "type": "vis"
+        },
+        "gridData": {
+          "h": 12,
+          "i": "801eba98-12e4-4e6d-80cb-ec3878b9711e",
+          "w": 24,
+          "x": 0,
+          "y": 39
         },
         "panelIndex": "801eba98-12e4-4e6d-80cb-ec3878b9711e",
-        "gridData": {
-          "x": 0,
-          "y": 37,
-          "w": 24,
-          "h": 12,
-          "i": "801eba98-12e4-4e6d-80cb-ec3878b9711e"
-        }
+        "type": "vis",
+        "version": "8.9.0"
       },
       {
-        "type": "vis",
         "embeddableConfig": {
-          "title": "Session History",
           "attributes": {
-            "visualizationType": "lnsDatatable",
-            "title": "",
             "references": [],
-            "version": 2,
             "state": {
+              "adHocDataViews": {
+                "metrics-rigsignal.*-c0f83d37fd055e1c20a73b913e081695588a0d7a39fc679ead7b34371efa8e59": {
+                  "allowHidden": false,
+                  "allowNoIndex": false,
+                  "fieldAttrs": {},
+                  "fieldFormats": {},
+                  "id": "metrics-rigsignal.*-c0f83d37fd055e1c20a73b913e081695588a0d7a39fc679ead7b34371efa8e59",
+                  "name": "metrics-rigsignal.*",
+                  "runtimeFieldMap": {},
+                  "sourceFilters": [],
+                  "title": "metrics-rigsignal.*",
+                  "type": "esql"
+                }
+              },
               "datasourceStates": {
                 "textBased": {
                   "layers": {
                     "layer_0": {
-                      "index": "metrics-rigsignal.*-c0f83d37fd055e1c20a73b913e081695588a0d7a39fc679ead7b34371efa8e59",
-                      "query": {
-                        "esql": "FROM metrics-rigsignal.* | STATS `Game` = VALUES(rigsignal.game.name), `Label` = VALUES(rigsignal.session.label), `Start Time` = MIN(@timestamp), `Duration (min)` = ROUND(MAX(rigsignal.summary.duration_s) / 60.0, 1), `Avg FPS` = ROUND(AVG(rigsignal.fps.avg_1s), 1) BY `Session ID` = rigsignal.session.id | SORT `Start Time` DESC | LIMIT 50"
-                      },
                       "columns": [
                         {
                           "columnId": "datatable_accessor_row_0",
+                          "customLabel": true,
                           "fieldName": "Game",
                           "label": "Game",
-                          "customLabel": true,
                           "meta": {
                             "type": "string"
                           }
                         },
                         {
                           "columnId": "datatable_accessor_row_1",
+                          "customLabel": true,
                           "fieldName": "Label",
                           "label": "Session Label",
-                          "customLabel": true,
                           "meta": {
                             "type": "string"
                           }
                         },
                         {
                           "columnId": "datatable_accessor_row_2",
+                          "customLabel": true,
                           "fieldName": "Start Time",
                           "label": "Start Time",
-                          "customLabel": true,
                           "meta": {
                             "type": "string"
                           }
                         },
                         {
                           "columnId": "datatable_accessor_metric_0",
-                          "fieldName": "Duration (min)",
-                          "label": "Duration (min)",
                           "customLabel": true,
+                          "fieldName": "Duration (min)",
+                          "inMetricDimension": true,
+                          "label": "Duration (min)",
+                          "meta": {
+                            "type": "number"
+                          },
                           "params": {
                             "format": {
                               "id": "number",
                               "params": {
-                                "decimals": 1,
-                                "compact": false
+                                "compact": false,
+                                "decimals": 1
                               }
                             }
-                          },
-                          "meta": {
-                            "type": "number"
-                          },
-                          "inMetricDimension": true
+                          }
                         },
                         {
                           "columnId": "datatable_accessor_metric_1",
-                          "fieldName": "Avg FPS",
-                          "label": "Avg FPS",
                           "customLabel": true,
+                          "fieldName": "Avg FPS",
+                          "inMetricDimension": true,
+                          "label": "Avg FPS",
+                          "meta": {
+                            "type": "number"
+                          },
                           "params": {
                             "format": {
                               "id": "number",
                               "params": {
-                                "decimals": 1,
-                                "compact": false
+                                "compact": false,
+                                "decimals": 1
                               }
                             }
-                          },
-                          "meta": {
-                            "type": "number"
-                          },
-                          "inMetricDimension": true
+                          }
                         }
                       ],
-                      "ignoreGlobalFilters": false
+                      "ignoreGlobalFilters": false,
+                      "index": "metrics-rigsignal.*-c0f83d37fd055e1c20a73b913e081695588a0d7a39fc679ead7b34371efa8e59",
+                      "query": {
+                        "esql": "FROM metrics-rigsignal.* | WHERE @timestamp >= ?_tstart AND @timestamp < ?_tend | WHERE rigsignal.session.id IS NOT NULL | STATS `Game` = VALUES(rigsignal.game.name), `Label` = VALUES(rigsignal.session.label), `Start Time` = MIN(@timestamp), `Duration (min)` = ROUND(MAX(rigsignal.summary.duration_s) / 60.0, 1), fps_named = AVG(rigsignal.fps.avg_1s) WHERE rigsignal.game.name IS NOT NULL, fps_all = AVG(rigsignal.fps.avg_1s), summary_fps = MAX(rigsignal.summary.avg_fps) BY `Session ID` = rigsignal.session.id | WHERE Game IS NOT NULL OR fps_all IS NOT NULL OR summary_fps IS NOT NULL | EVAL `Avg FPS` = ROUND(CASE(Game IS NULL, fps_all, fps_named), 1), `Game` = COALESCE(Game, \"unknown game\") | KEEP `Session ID`, `Game`, `Label`, `Start Time`, `Duration (min)`, `Avg FPS` | SORT `Start Time` DESC | LIMIT 50"
+                      }
                     }
                   }
                 }
               },
+              "filters": [],
               "internalReferences": [
                 {
-                  "type": "index-pattern",
                   "id": "metrics-rigsignal.*-c0f83d37fd055e1c20a73b913e081695588a0d7a39fc679ead7b34371efa8e59",
-                  "name": "indexpattern-datasource-layer-layer_0"
+                  "name": "indexpattern-datasource-layer-layer_0",
+                  "type": "index-pattern"
                 }
               ],
+              "query": {
+                "esql": "FROM metrics-rigsignal.* | WHERE @timestamp >= ?_tstart AND @timestamp < ?_tend | WHERE rigsignal.session.id IS NOT NULL | STATS `Game` = VALUES(rigsignal.game.name), `Label` = VALUES(rigsignal.session.label), `Start Time` = MIN(@timestamp), `Duration (min)` = ROUND(MAX(rigsignal.summary.duration_s) / 60.0, 1), fps_named = AVG(rigsignal.fps.avg_1s) WHERE rigsignal.game.name IS NOT NULL, fps_all = AVG(rigsignal.fps.avg_1s), summary_fps = MAX(rigsignal.summary.avg_fps) BY `Session ID` = rigsignal.session.id | WHERE Game IS NOT NULL OR fps_all IS NOT NULL OR summary_fps IS NOT NULL | EVAL `Avg FPS` = ROUND(CASE(Game IS NULL, fps_all, fps_named), 1), `Game` = COALESCE(Game, \"unknown game\") | KEEP `Session ID`, `Game`, `Label`, `Start Time`, `Duration (min)`, `Avg FPS` | SORT `Start Time` DESC | LIMIT 50"
+              },
               "visualization": {
-                "layerId": "layer_0",
-                "layerType": "data",
-                "density": "normal",
-                "showRowNumbers": true,
                 "columns": [
                   {
-                    "columnId": "datatable_accessor_row_0",
-                    "hidden": false,
-                    "colorMode": "badge",
                     "colorMapping": {
+                      "assignments": [],
                       "colorMode": {
                         "type": "categorical"
                       },
                       "paletteId": "default",
-                      "assignments": [],
                       "specialAssignments": [
                         {
+                          "color": {
+                            "type": "loop"
+                          },
                           "rules": [
                             {
                               "type": "other"
                             }
                           ],
-                          "color": {
-                            "type": "loop"
-                          },
                           "touched": false
                         }
                       ]
                     },
-                    "isTransposed": false,
-                    "isMetric": false
+                    "colorMode": "badge",
+                    "columnId": "datatable_accessor_row_0",
+                    "hidden": false,
+                    "isMetric": false,
+                    "isTransposed": false
                   },
                   {
                     "columnId": "datatable_accessor_row_1",
                     "hidden": false,
-                    "isTransposed": false,
-                    "isMetric": false
+                    "isMetric": false,
+                    "isTransposed": false
                   },
                   {
                     "columnId": "datatable_accessor_row_2",
                     "hidden": false,
-                    "isTransposed": false,
-                    "isMetric": false
+                    "isMetric": false,
+                    "isTransposed": false
                   },
                   {
                     "columnId": "datatable_accessor_metric_0",
                     "hidden": false,
-                    "isTransposed": false,
-                    "isMetric": true
+                    "isMetric": true,
+                    "isTransposed": false
                   },
                   {
+                    "colorMode": "badge",
                     "columnId": "datatable_accessor_metric_1",
                     "hidden": false,
-                    "colorMode": "badge",
-                    "isTransposed": false,
-                    "isMetric": true
+                    "isMetric": true,
+                    "isTransposed": false
                   }
-                ]
-              },
+                ],
+                "density": "normal",
+                "layerId": "layer_0",
+                "layerType": "data",
+                "showRowNumbers": true
+              }
+            },
+            "title": "",
+            "version": 2,
+            "visualizationType": "lnsDatatable"
+          },
+          "description": "Sessions with a recognised game or with FPS figures. Runs of the agent without either are not counted. 'unknown game' means FPS figures but no game's name. A session with several games has one row, with one average over all of them.",
+          "enhancements": {},
+          "type": "vis"
+        },
+        "gridData": {
+          "h": 12,
+          "i": "c6363c7e-87b7-45db-b312-4e14982ff2e4",
+          "w": 24,
+          "x": 24,
+          "y": 39
+        },
+        "panelIndex": "c6363c7e-87b7-45db-b312-4e14982ff2e4",
+        "title": "Session History",
+        "type": "vis",
+        "version": "8.9.0"
+      },
+      {
+        "embeddableConfig": {
+          "attributes": {
+            "references": [],
+            "state": {
               "adHocDataViews": {
-                "metrics-rigsignal.*-c0f83d37fd055e1c20a73b913e081695588a0d7a39fc679ead7b34371efa8e59": {
-                  "id": "metrics-rigsignal.*-c0f83d37fd055e1c20a73b913e081695588a0d7a39fc679ead7b34371efa8e59",
-                  "title": "metrics-rigsignal.*",
-                  "name": "metrics-rigsignal.*",
-                  "sourceFilters": [],
-                  "fieldFormats": {},
-                  "runtimeFieldMap": {},
-                  "fieldAttrs": {},
-                  "allowNoIndex": false,
+                "metrics-rigsignal.*-7054dbd39ab8b014ae2b093fbbc30ab538bba038586a54d7879c088e2bdc2dcc": {
                   "allowHidden": false,
+                  "allowNoIndex": false,
+                  "fieldAttrs": {},
+                  "fieldFormats": {},
+                  "id": "metrics-rigsignal.*-7054dbd39ab8b014ae2b093fbbc30ab538bba038586a54d7879c088e2bdc2dcc",
+                  "name": "metrics-rigsignal.*",
+                  "runtimeFieldMap": {},
+                  "sourceFilters": [],
+                  "title": "metrics-rigsignal.*",
                   "type": "esql"
                 }
               },
-              "query": {
-                "esql": "FROM metrics-rigsignal.* | STATS `Game` = VALUES(rigsignal.game.name), `Label` = VALUES(rigsignal.session.label), `Start Time` = MIN(@timestamp), `Duration (min)` = ROUND(MAX(rigsignal.summary.duration_s) / 60.0, 1), `Avg FPS` = ROUND(AVG(rigsignal.fps.avg_1s), 1) BY `Session ID` = rigsignal.session.id | SORT `Start Time` DESC | LIMIT 50"
-              },
-              "filters": []
-            }
-          }
-        },
-        "panelIndex": "c6363c7e-87b7-45db-b312-4e14982ff2e4",
-        "gridData": {
-          "x": 24,
-          "y": 37,
-          "w": 24,
-          "h": 12,
-          "i": "c6363c7e-87b7-45db-b312-4e14982ff2e4"
-        }
-      },
-      {
-        "type": "vis",
-        "embeddableConfig": {
-          "title": "Hardware Profiles per Host: GPU Memory, CPU Utilisation, RAM, OS",
-          "attributes": {
-            "visualizationType": "lnsDatatable",
-            "title": "",
-            "references": [],
-            "version": 2,
-            "state": {
               "datasourceStates": {
                 "textBased": {
                   "layers": {
                     "layer_0": {
-                      "index": "metrics-rigsignal.*-7054dbd39ab8b014ae2b093fbbc30ab538bba038586a54d7879c088e2bdc2dcc",
-                      "query": {
-                        "esql": "FROM metrics-rigsignal.* | STATS `GPU Memory (MB)` = MAX(rigsignal.gpu.memory_total_mb), `CPU Avg %` = ROUND(AVG(rigsignal.cpu.total_utilisation_pct), 1), `RAM Total (MB)` = MAX(rigsignal.memory.total_mb), `OS` = VALUES(host.os.name), `OS Version` = VALUES(host.os.version) BY `Host` = host.name | SORT `Host` ASC"
-                      },
                       "columns": [
                         {
                           "columnId": "datatable_accessor_row_0",
+                          "customLabel": true,
                           "fieldName": "Host",
                           "label": "Host",
-                          "customLabel": true,
                           "meta": {
                             "type": "string"
                           }
                         },
                         {
                           "columnId": "datatable_accessor_metric_0",
-                          "fieldName": "OS",
-                          "label": "OS",
                           "customLabel": true,
+                          "fieldName": "OS",
+                          "inMetricDimension": true,
+                          "label": "OS",
                           "meta": {
                             "type": "string"
-                          },
-                          "inMetricDimension": true
+                          }
                         },
                         {
                           "columnId": "datatable_accessor_metric_1",
-                          "fieldName": "OS Version",
-                          "label": "OS Version",
                           "customLabel": true,
+                          "fieldName": "OS Version",
+                          "inMetricDimension": true,
+                          "label": "OS Version",
                           "meta": {
                             "type": "number"
-                          },
-                          "inMetricDimension": true
+                          }
                         },
                         {
                           "columnId": "datatable_accessor_metric_2",
-                          "fieldName": "GPU Memory (MB)",
-                          "label": "GPU Memory",
                           "customLabel": true,
-                          "params": {
-                            "format": {
-                              "id": "bytes",
-                              "params": {
-                                "decimals": 1
-                              }
-                            }
-                          },
+                          "fieldName": "GPU Memory (MB)",
+                          "inMetricDimension": true,
+                          "label": "GPU Memory",
                           "meta": {
                             "type": "number"
                           },
-                          "inMetricDimension": true
+                          "params": {
+                            "format": {
+                              "id": "number",
+                              "params": {
+                                "compact": false,
+                                "decimals": 0,
+                                "suffix": " MB"
+                              }
+                            }
+                          }
                         },
                         {
                           "columnId": "datatable_accessor_metric_3",
-                          "fieldName": "RAM Total (MB)",
-                          "label": "RAM Total",
                           "customLabel": true,
-                          "params": {
-                            "format": {
-                              "id": "bytes",
-                              "params": {
-                                "decimals": 1
-                              }
-                            }
-                          },
+                          "fieldName": "RAM Total (MB)",
+                          "inMetricDimension": true,
+                          "label": "RAM Total",
                           "meta": {
                             "type": "number"
                           },
-                          "inMetricDimension": true
+                          "params": {
+                            "format": {
+                              "id": "number",
+                              "params": {
+                                "compact": false,
+                                "decimals": 0,
+                                "suffix": " MB"
+                              }
+                            }
+                          }
                         },
                         {
                           "columnId": "datatable_accessor_metric_4",
-                          "fieldName": "CPU Avg %",
-                          "label": "CPU Avg",
                           "customLabel": true,
-                          "params": {
-                            "format": {
-                              "id": "percent",
-                              "params": {
-                                "decimals": 1,
-                                "compact": true
-                              }
-                            }
-                          },
+                          "fieldName": "CPU Avg %",
+                          "inMetricDimension": true,
+                          "label": "CPU Avg",
                           "meta": {
                             "type": "number"
                           },
-                          "inMetricDimension": true
+                          "params": {
+                            "format": {
+                              "id": "number",
+                              "params": {
+                                "compact": false,
+                                "decimals": 1,
+                                "suffix": "%"
+                              }
+                            }
+                          }
                         }
                       ],
-                      "ignoreGlobalFilters": false
+                      "ignoreGlobalFilters": false,
+                      "index": "metrics-rigsignal.*-7054dbd39ab8b014ae2b093fbbc30ab538bba038586a54d7879c088e2bdc2dcc",
+                      "query": {
+                        "esql": "FROM metrics-rigsignal.* | STATS `GPU Memory (MB)` = MAX(rigsignal.gpu.memory_total_mb), `CPU Avg %` = ROUND(AVG(rigsignal.cpu.total_utilisation_pct), 1), `RAM Total (MB)` = MAX(rigsignal.memory.total_mb), `OS` = VALUES(host.os.name), `OS Version` = VALUES(host.os.version) BY `Host` = TO_LOWER(host.name) | SORT `Host` ASC"
+                      }
                     }
                   }
                 }
               },
+              "filters": [],
               "internalReferences": [
                 {
-                  "type": "index-pattern",
                   "id": "metrics-rigsignal.*-7054dbd39ab8b014ae2b093fbbc30ab538bba038586a54d7879c088e2bdc2dcc",
-                  "name": "indexpattern-datasource-layer-layer_0"
+                  "name": "indexpattern-datasource-layer-layer_0",
+                  "type": "index-pattern"
                 }
               ],
+              "query": {
+                "esql": "FROM metrics-rigsignal.* | STATS `GPU Memory (MB)` = MAX(rigsignal.gpu.memory_total_mb), `CPU Avg %` = ROUND(AVG(rigsignal.cpu.total_utilisation_pct), 1), `RAM Total (MB)` = MAX(rigsignal.memory.total_mb), `OS` = VALUES(host.os.name), `OS Version` = VALUES(host.os.version) BY `Host` = TO_LOWER(host.name) | SORT `Host` ASC"
+              },
               "visualization": {
-                "layerId": "layer_0",
-                "layerType": "data",
-                "density": "compact",
-                "showRowNumbers": false,
                 "columns": [
                   {
                     "columnId": "datatable_accessor_row_0",
                     "hidden": false,
+                    "isMetric": false,
                     "isTransposed": false,
-                    "oneClickFilter": true,
-                    "isMetric": false
+                    "oneClickFilter": true
                   },
                   {
-                    "columnId": "datatable_accessor_metric_0",
-                    "hidden": false,
-                    "colorMode": "badge",
                     "colorMapping": {
+                      "assignments": [],
                       "colorMode": {
                         "type": "categorical"
                       },
                       "paletteId": "default",
-                      "assignments": [],
                       "specialAssignments": [
                         {
+                          "color": {
+                            "type": "loop"
+                          },
                           "rules": [
                             {
                               "type": "other"
                             }
                           ],
-                          "color": {
-                            "type": "loop"
-                          },
                           "touched": false
                         }
                       ]
                     },
-                    "isTransposed": false,
-                    "isMetric": true
+                    "colorMode": "badge",
+                    "columnId": "datatable_accessor_metric_0",
+                    "hidden": false,
+                    "isMetric": true,
+                    "isTransposed": false
                   },
                   {
                     "columnId": "datatable_accessor_metric_1",
                     "hidden": false,
-                    "isTransposed": false,
-                    "isMetric": true
+                    "isMetric": true,
+                    "isTransposed": false
                   },
                   {
                     "columnId": "datatable_accessor_metric_2",
                     "hidden": false,
-                    "isTransposed": false,
-                    "isMetric": true
+                    "isMetric": true,
+                    "isTransposed": false
                   },
                   {
                     "columnId": "datatable_accessor_metric_3",
                     "hidden": false,
-                    "isTransposed": false,
-                    "isMetric": true
+                    "isMetric": true,
+                    "isTransposed": false
                   },
                   {
+                    "colorMode": "badge",
                     "columnId": "datatable_accessor_metric_4",
                     "hidden": false,
-                    "colorMode": "badge",
-                    "isTransposed": false,
-                    "isMetric": true
+                    "isMetric": true,
+                    "isTransposed": false
                   }
-                ]
-              },
-              "adHocDataViews": {
-                "metrics-rigsignal.*-7054dbd39ab8b014ae2b093fbbc30ab538bba038586a54d7879c088e2bdc2dcc": {
-                  "id": "metrics-rigsignal.*-7054dbd39ab8b014ae2b093fbbc30ab538bba038586a54d7879c088e2bdc2dcc",
-                  "title": "metrics-rigsignal.*",
-                  "name": "metrics-rigsignal.*",
-                  "sourceFilters": [],
-                  "fieldFormats": {},
-                  "runtimeFieldMap": {},
-                  "fieldAttrs": {},
-                  "allowNoIndex": false,
-                  "allowHidden": false,
-                  "type": "esql"
-                }
-              },
-              "query": {
-                "esql": "FROM metrics-rigsignal.* | STATS `GPU Memory (MB)` = MAX(rigsignal.gpu.memory_total_mb), `CPU Avg %` = ROUND(AVG(rigsignal.cpu.total_utilisation_pct), 1), `RAM Total (MB)` = MAX(rigsignal.memory.total_mb), `OS` = VALUES(host.os.name), `OS Version` = VALUES(host.os.version) BY `Host` = host.name | SORT `Host` ASC"
-              },
-              "filters": []
-            }
-          }
+                ],
+                "density": "compact",
+                "layerId": "layer_0",
+                "layerType": "data",
+                "showRowNumbers": false
+              }
+            },
+            "title": "",
+            "version": 2,
+            "visualizationType": "lnsDatatable"
+          },
+          "enhancements": {},
+          "type": "vis"
+        },
+        "gridData": {
+          "h": 12,
+          "i": "6c5813f0-790f-4dda-8c4d-45eef9436a73",
+          "w": 48,
+          "x": 0,
+          "y": 51
         },
         "panelIndex": "6c5813f0-790f-4dda-8c4d-45eef9436a73",
-        "gridData": {
-          "x": 0,
-          "y": 49,
-          "w": 48,
-          "h": 12,
-          "i": "6c5813f0-790f-4dda-8c4d-45eef9436a73"
-        }
+        "title": "Hardware Profiles per Host: GPU Memory, CPU Utilisation, RAM, OS",
+        "type": "vis",
+        "version": "8.9.0"
       }
     ],
     "timeFrom": "now-24h",
@@ -1209,6 +1307,7 @@
     "timeTo": "now",
     "title": "RigSignal: Overview"
   },
+  "coreMigrationVersion": "8.8.0",
   "id": "rigsignal-home",
   "references": [
     {
@@ -1225,7 +1324,28 @@
       "id": "metrics-*",
       "name": "controlGroup_ddad0906-20b5-c417-c03d-70cfd498c6dc:optionsListDataView",
       "type": "index-pattern"
+    },
+    {
+      "id": "rigsignal-game-perf",
+      "name": "bc986af0-5f32-5bc8-8732-9090282fc18e:link_d689bbc2-2469-550b-953d-0d8510156249_dashboard",
+      "type": "dashboard"
+    },
+    {
+      "id": "rigsignal-system-health",
+      "name": "bc986af0-5f32-5bc8-8732-9090282fc18e:link_aab87966-e1de-5a5f-8dc5-0d5fffcef1ab_dashboard",
+      "type": "dashboard"
+    },
+    {
+      "id": "rigsignal-engine",
+      "name": "bc986af0-5f32-5bc8-8732-9090282fc18e:link_bd2910c8-343c-593a-8308-6ac4e78ccea5_dashboard",
+      "type": "dashboard"
+    },
+    {
+      "id": "rigsignal-software",
+      "name": "bc986af0-5f32-5bc8-8732-9090282fc18e:link_f0bcc117-f62d-5747-a3d0-7243be48c9a3_dashboard",
+      "type": "dashboard"
     }
   ],
-  "type": "dashboard"
+  "type": "dashboard",
+  "typeMigrationVersion": "10.3.0"
 }

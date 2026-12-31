@@ -1,0 +1,19 @@
+{
+  "repository": "https://github.com/MathewRJ/RigSignal",
+  "commit": "a45186cd6e9305bf295bea87991912995832ad2f",
+  "provisional": null,
+  "sources": {
+    "dashboards/v0.3.1/rigsignal-engine.ndjson": "a8aa3052cb7b728044e3a4f496100281d681d0cb13d4e4a49b073f2829ad4c36",
+    "dashboards/v0.3.1/rigsignal-game-perf.ndjson": "c38f035bf418ff6fcd6a82ba35078768b57e36fbbee1c301c58c7ccb6a3fda7f",
+    "dashboards/v0.3.1/rigsignal-home.ndjson": "abb01e731875cc4355f1462686d0038f853c7bdb42218e3d02b51ab2025570f5",
+    "dashboards/v0.3.1/rigsignal-software.ndjson": "f6e7345fa31a5a7c37dd200de16a82b9b18fdee1240c34c92213d62e674ad6f5",
+    "dashboards/v0.3.1/rigsignal-system-health.ndjson": "0d1c8cc9f0a039d5865a8704aec51136a6efdfa46f813f94df955c2590a3d1b3"
+  },
+  "made": {
+    "kibana/dashboard/rigsignal-engine.json": "80ad8b6c73c7413f4b42da158bbc9f2daa04b30fad568d93bfd80163d66378d3",
+    "kibana/dashboard/rigsignal-game-perf.json": "f4d2119bdc65da41fae1a4fd5d308676b1c3585f57b8e0cae2099835cae64d14",
+    "kibana/dashboard/rigsignal-home.json": "66254611dbb15325a350ca842a649be01c37c28dcae9a4c347192240f7643ead",
+    "kibana/dashboard/rigsignal-software.json": "b16ac024413bb262c74b174fe605e5e0494a7d4bab91e433dc9bad75164edddc",
+    "kibana/dashboard/rigsignal-system-health.json": "f7d54b7e8bba68c326e85a2d1b2fe06e02c2b7613c0202ee3d63f3a300de0216"
+  }
+}

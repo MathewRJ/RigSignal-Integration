@@ -1,19 +1,18 @@
-version: 0.6.0
+version: 0.7.0
 format_version: "3.0.0"
 name: rigsignal
 title: "RigSignal"
 description: >
   Gaming telemetry for Elastic: FPS, GPU/CPU metrics, frame timing percentiles,
   and kernel-level scheduler, I/O, and GPU fence tracing via eBPF.
-  Understand why games perform the way they do — down to scheduler migrations and
-  shader compilation stutters.
+  Understand why games perform the way they do — down to scheduler migrations.
 type: integration
 categories:
   - monitoring
   - observability
 conditions:
   kibana:
-    version: "^8.13.0 || ^9.0.0"
+    version: "^9.4.3"
   elastic:
     subscription: basic
 owner:

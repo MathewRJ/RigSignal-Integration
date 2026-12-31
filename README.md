@@ -62,11 +62,11 @@ Privacy configuration debt: `cfg.privacy` (`opt_in_public`, `share_ebpf`, and `s
 
 Five dashboards are included:
 
-- **Player Overview** — session history, top games by FPS and playtime
+- **Overview** — session history, top games by FPS and playtime
 - **Game Performance** — FPS trends, frame timing, stutter analysis
-- **Game Engine** — eBPF kernel traces, shader compile detection
-- **Hardware Environment** — thermal and power headroom
-- **Software Environment** — driver versions, OS context, audio health
+- **Engine & Diagnostics** — eBPF kernel traces, per-thread CPU scheduling
+- **System Health** — temperatures, power draw and memory use
+- **Software Stack** — driver versions, OS context, audio backends
 
 ## Steam Deck
 
